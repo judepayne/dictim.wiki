@@ -2,7 +2,7 @@
 
 Producing diagrams dynamically is super powerful.
 
-<img align="left" src="img/diagram-dream.png">
+<img align="left" src="img/diagram-dream.png" width="200px">
 
 [d2](https://github.com/terrastruct/d2) is a toolkit for producing (technology) architectural diagrams from a text description (the [d2 language](https://d2lang.com/tour/intro/)). The text description is a great building block, but is isn't data in a programming language environment, so still has to be produced either by hand or by something else.
 
