@@ -2,6 +2,6 @@ Pages:
 
 [Home](https://github.com/judepayne/dictim/wiki)
 [Dictim syntax](https://github.com/judepayne/dictim/wiki/Dictim-Syntax)
-Compilation
-Formatting
-Parsing
+[Formatting](https://github.com/judepayne/dictim/wiki/Formatting)
+[Compilation](https://github.com/judepayne/dictim/wiki/Compilation)
+[Parsing](https://github.com/judepayne/dictim/wiki/Parsing)
