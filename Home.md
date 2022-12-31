@@ -15,7 +15,7 @@ dictim is a 'building block' type library, designed to be built upon by other li
 
 <img align="left" src="img/diagram-dream.png" width="250px">
 
-Producing diagrams dynamically is super powerful when those diagrams are trying to capture a complex, fast most target.
+Producing diagrams dynamically is super powerful when those diagrams are trying to represent aspects of a complex, fast moving system.
 
 For example, say you're working in Technology in a large organization which has hundreds of applications and thousands of flows of data betwen them, then it's very hard to keep up with a set of fixed, statically maintained architecture diagrams that probably don't show the exact view you were looking for.
 
