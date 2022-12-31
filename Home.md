@@ -1,3 +1,16 @@
+## What is dictim?
+
+dictim is a bridge between Clojure/script and the d2 declarative diagram language.
+
+It has several parts:
+
+- A syntax for describing d2 using Clojure vectors and maps. This syntax is called 'dictim'.
+- A compiler for converting dictim syntax Clojure data structures into d2 strings.
+- A parse for reading d2 strings and converting into dictim syntax Clojure data structures.
+- a formatter for formatting d2 strings. This is usually invoked on the output of the compilation step.
+
+dictim is a 'building block' type library, designed to be built upon by other libraries.
+
 ## Motivation
 
 Producing diagrams dynamically is super powerful when those diagrams are trying to capture a complex, fast most target.

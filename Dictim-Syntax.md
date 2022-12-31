@@ -1,6 +1,7 @@
 ## Dictim Syntax
 
-Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent.
+Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
+
 A dictim/ d2 element can be one of four types: shapes, connections, containers and attributes.
 
 ### Shapes
@@ -155,9 +156,11 @@ The list of reserved keywords:
 
 'shape' 'label' 'source-arrowhead' 'target-arrowhead' 
 'near' 'icon' 'width' 'height' 'constraint' 'direction'
-'style'      and sub-keys of style....
+'style'
+
+and sub-keys of style....
  'opacity' 'fill' 'stroke' 'stroke-width' 
 'stroke-dash' 'border-radius' 'font-color' 'shadow' 
 'multiple' '3d' 'animated' 'link'
 
-For details of what these all do, please see the [tour](https://d2lang.com/tour/intro) of the d2 language.
+For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
