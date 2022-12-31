@@ -148,7 +148,7 @@ direction: right
 
 ### Reserved d2 keywords
 
-Something to watch out!
+Something to watch out for!
 
 d2 has a number of reserved keywords which are worth avoiding when you name the keys in shapes and containers.
 
