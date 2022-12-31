@@ -1,4 +1,3 @@
-## Dictim Syntax
 
 Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
 

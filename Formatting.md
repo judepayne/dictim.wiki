@@ -1,4 +1,3 @@
-## Formatting
 
 The `dictim.format` namespace exposes one public function, `fmt` which will clean up and re-format a d2 string.
 
