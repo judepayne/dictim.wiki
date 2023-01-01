@@ -145,6 +145,23 @@ which compiles to the d2:
 direction: right
 ````
 
+### Comments
+
+In d2 comment lines are started with the character `#`.
+
+Dictim uses a two element vector where the first element is `:comment` and the second a string to model a comment.
+
+````Clojure
+[:comment "Hans, accused of cheating"]
+````
+
+In d2:
+
+````text
+"# Hans, accused of cheating"
+````
+
+
 ### Reserved d2 keywords
 
 Something to watch out for!
