@@ -208,4 +208,6 @@ The `dicitim.flat` namespace has utility functions for disassembling dictim to f
 
 `:posn` is created and used by the utility functions in the `dictim.flat` namespace in the process of converting between 'dictim' and 'flat dictim' formats. It is a vector of integers which indicates the element's (nested) position in the equivalent piece of dictim.
 
-Other keys can be inserted into 'dictim flat', perhaps further meta data that you require. They will be ignored when a piece of 'flat dictim'. 
+Other keys can be inserted into 'dictim flat', perhaps further meta data that you require. They will be ignored when a piece of 'flat dictim'.
+
+Please see the [Uitilties](https://github.com/judepayne/dictim/wiki/Utilities) page for more information about working with flat dictim.

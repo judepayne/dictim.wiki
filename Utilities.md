@@ -24,7 +24,7 @@ true
 
 ## Flat Dictim Utilities
 
-(Also covered on the Dictim Syntax page)
+(Also covered on the [Dictim Syntax](https://github.com/judepayne/dictim/wiki/Dictim-Syntax) page)
 
 Flat Dictim is a secondary format (to Dictim itself) where every element is represented as a Clojure map with the same set of keys. Flat dictim is easier to work with than dictim itself due to its flat, homogenous nature.
 
