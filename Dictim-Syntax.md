@@ -1,4 +1,8 @@
 
+Dictim is two formats: 'dictim' and 'flat dictim'. The former is nested and closely matches the structure of d2. 'flat dictim' can be produced from a piece of dictim and is represented as a sequence of Clojure maps. Its flat nature makes it easier to manipulate, for example to break apart for storage.
+
+## Dictim Syntax
+
 Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
 
 A dictim/ d2 element can be one of four types: shapes, connections, containers and attributes.
@@ -180,3 +184,28 @@ and sub-keys of style....
 'multiple' '3d' 'animated' 'link'
 
 For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
+
+
+## Flat Dictim syntax
+
+In flat dictim, every element is represented by a Clojure map with the same form:
+
+````text
+{:type <element type i.e. :shape/:ctr/:conn/:cmt/:attrs>
+ :key <key for the element>
+ :meta <a map of all other meta data about the element, e.g. it's label and attrs>
+ :posn <a vector of integers to help with (re)assembly to dictim>
+ .. <any other keys you'd like to add!>}
+````
+
+The flat, homogenous nature of the syntax makes it easier to manipulate than dictim.
+
+The `dicitim.flat` namespace has utility functions for disassembling dictim to flat dictim, (re)assembling it and for inserting and deleting elements.
+
+`:key` is a key generated for the element. For a shape or container, it is its key. For a connection, the connection information as a vector e.g. `[:a "->" :b]`, for a comment, the comment string itself and for an attribute map, the hash of the map.
+
+`:meta` is all the other information needed in the 'dictim format (as opposed to 'flat dictim') element. It's a map with up to two keys; `:label` and `:attrs`
+
+`:posn` is created and used by the utility functions in the `dictim.flat` namespace in the process of converting between 'dictim' and 'flat dictim' formats. It is a vector of integers which indicates the element's (nested) position in the equivalent piece of dictim.
+
+Other keys can be inserted into 'dictim flat', perhaps further meta data that you require. They will be ignored when a piece of 'flat dictim'. 

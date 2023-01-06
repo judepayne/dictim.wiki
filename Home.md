@@ -6,8 +6,9 @@ It has several parts:
 
 - A syntax for describing d2 using Clojure vectors and maps. This syntax is called 'dictim'.
 - A compiler for converting dictim syntax Clojure data structures into d2 strings.
-- A parse for reading d2 strings and converting into dictim syntax Clojure data structures.
+- A parser for reading d2 strings and converting into dictim syntax Clojure data structures.
 - a formatter for formatting d2 strings. This is usually invoked on the output of the compilation step.
+- utilities for flattening and re-building dictim. The flat format is easier to manipulate,
 
 dictim is a 'building block' type library, designed to be built upon by other libraries.
 
