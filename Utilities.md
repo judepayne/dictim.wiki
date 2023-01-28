@@ -1,7 +1,7 @@
 
 ## Validation
 
-The `dictim.validate` namespace provides the function `valid-element?` for validating dictim.
+The `dictim.validate` namespace provides the functions `valid?` and `all-valid?` for validating dictim. The first for a single element, the second for a collection of multiple elements.
 
 ````Clojure
 user> (in-ns 'dictim.validate)
@@ -16,11 +16,11 @@ dictim.validate> (def elem
                      [:mads "Madeline"]
                      [:tris "--" :maddie "wedding bells?"]]])
 #'dictim.validate/elem
-dictim.validate> (valid-element? elem)
+dictim.validate> (valid? elem)
 true
 ````
 
-`valid-element?` will throw a meaningful error for when a (nested) dictim element fails validation.
+A meaningful error will be thrown if a particular element fails validation.
 
 ## Flat Dictim Utilities
 

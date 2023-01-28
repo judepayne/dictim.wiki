@@ -208,17 +208,19 @@ In d2, putting elements on one line doesn't have especially meaning except insid
 
 
 
-### (Empty) Lines
+### Empty Lines
 
 The goal of this project is to allow for both ways faithful conversion between clojure data structures (e.g. 'dictim') and d2. In d2, to improve readability, you'll often leave empty lines to separate different parts of the file.
 
 Empty lines are parsed into dictim as:
 
 ````Clojure
-[:line 1]
+[:empty-lines 1]
 ````
 
 where the '1' indicates the number of empty lines at this point.
+
+Whether `empty-lines` are captured during parsing is an option. Please see the parsing page for details.
 
 
 

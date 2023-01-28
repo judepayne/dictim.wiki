@@ -9,7 +9,15 @@ user> (dictim "gerbil \nhamster: Hamster {shape: person}")
 (["gerbil"] ["hamster" "Hamster" {"shape" "person"}])
 ````
 
-`dictim` can take keyword arguments for `key-fn`, `label-fn` and `reduce-fn` to convert keys and labels and to apply a final processing to the dictim parsed from a piece of d2.
+`dictim` can take keyword arguments for `key-fn`, `label-fn` to convert keys and labels. Each of those functions should be a function of one argument.
+`dicitm` can also take keyword arguments for `flatten-lists?` (true/ false) and `show-empty-lines?` (true/ false).
+
+
+As per the Syntax page, multiple d2 elements are allowed on one line when separated with a `;`. 
+When `flatten-lists?` is `true` a line in d2 like `a; b; c` with shapes that are only denoted by their keywords to `[:list "a" "b" "c"]` rather than `[:list ["a"] ["b"] ["c"]]`.
+Internally, in the codebase, these are called `quickshapes`. It's a less clunky representation where possible. The use in d2 of a list like this is to specify the [ordering](https://d2lang.com/tour/sequence-diagrams#ordering) of actors in a sequence diagram.
+
+When `show-empty-lines?` is `true`, empty lines/ line breaks in the d2 are captured in an `[:empty-lines <n>]` dictim vector, where `<n>` is the nmber of empty lines in a row at that point of the d2.
 
 
 ````Clojure
@@ -24,26 +32,6 @@ user> (dictim
   [:a "->" :b {:link "23"}]])
 
 ````
-
-`reduce-fn` is a function of two arguments. If supplied, reduce-fn is applied in a reduction over all the elements that have been parsed. This is useful for manipilating elements before they are returned. For example, maybe for elements that have been collected inside a `:list` element, they should be flattened out and the list structure lost.
-
-
-````Clojure
-      (dictim (slurp \"in.d2\")
-              :reduce-fn
-              (fn [acc cur]
-                (if (= :list (-> cur meta :tag))
-                  (vec (concat acc (rest cur)))
-                  (conj acc cur)))
-              :key-fn keyword)
-
-````
-
-As per the Syntax page, multiple d2 elements are allowed on one line when separated with a `;`. Mostly, having elements on one line doesn't mean anything special in d2, but the exception is when multiple shapes are specified on a single line inside a sequence diagram. There the order of the shapes conveys the order in which you'd like the actors in the sequence diagram [laid out](https://d2lang.com/tour/sequence-diagrams#ordering).
-
-As the purpose of dictim is to capture the content and layout of a piece of d2 faithfully using Clojure data structures, the parser captures multiple elements on a line inside a `[:line .. <elems>..]` vector.
-
-
 
 The syntax of d2 is quite minimal. For example the parser can only tell the difference between shapes and attribute maps by knowing all of the d2 reserved keywords, so again it is worth noting that shapes, connections and containers should nver use keys which are d2 reserved keywords as detailed on the Dictim Syntax wiki page.
 
