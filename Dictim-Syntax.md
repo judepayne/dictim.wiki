@@ -48,6 +48,10 @@ Examples with the optional parts missing:
 
 are all valid shapes. The last one denotes that 'personA' is inside a container called `people`
 
+#### Multi-line labels
+
+For shapes (and connections and containers), if you wish to have a multi-line label, use `\\n` at the desired point in the label string. `\n` must be escaped, so always `\\n`.
+
 ### Connections
 
 There are two types of connections; single connections and multiple connections.
