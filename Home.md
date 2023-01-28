@@ -28,4 +28,6 @@ Dictim is the something else if you're working in Clojure/script. You can write 
 
 Dictim is designed for others to build on top of rather than as an end in itself, very much like [hiccup](https://github.com/weavejester/hiccup) is to html in the Clojure/script world.
 
-[graphdict](https://github.com/judepayne/graphdict) is an example of building on top of dictim
+[graphdict](https://github.com/judepayne/graphdict) is an example of building on top of dictim. It's a library for converting a graph representation of your data into dictim.
+
+[dictim.cookbook](https://github.com/judepayne/dictim.cookbook) has some example recipes for using dictim.

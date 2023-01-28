@@ -1,11 +1,12 @@
 
-Dictim is two formats: 'dictim' and 'flat dictim'. The former is nested and closely matches the structure of d2. 'flat dictim' can be produced from a piece of dictim and is represented as a sequence of Clojure maps. Its flat nature makes it easier to manipulate, for example to break apart for storage.
+Dictim is two formats: 'dictim' and 'flat dictim'. The former is nested and closely matches the structure of d2. 'flat dictim' is produced from a piece of dictim and is represented as a sequence of Clojure maps. Its flat nature makes it easier to manipulate, for example to break apart for storage.
 
 ## Dictim Syntax
 
 Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
 
-A dictim/ d2 element can be one of four types: shapes, connections, containers and attributes.
+A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
+
 
 ### Shapes
 
@@ -40,9 +41,12 @@ Examples with the optional parts missing:
 [:personA "Person A"]
 [:personA {:style {:fill "red"}}]
 [:personA]
+["person A" "A person called Mike"]
+["person A"]
+[:people.personA]
 ````
 
-are all valid shapes.
+are all valid shapes. The last one denotes that 'personA' is inside a container called `people`
 
 ### Connections
 
@@ -93,12 +97,12 @@ which is represented in d2 as:
 a <- b -> c: children {style.stroke-width: 2}
 ````
 
-Multiple connections share the same label and attributes if those are specified.
+Multiple connections have to share the same label and attributes if those are specified.
 
 
 ### Containers
 
-The syntax for containers is the same as for shapes, except that at the end goes the set of contained (other) elements, which may be of any number and each of any of the four types.
+The syntax for containers is the same as for shapes, except that at the end you put the set of contained elements, which may be of any number and each of any of the six types.
 
 Syntax:
 
@@ -149,6 +153,9 @@ which compiles to the d2:
 direction: right
 ````
 
+note the lack of brackets in d2 for top level attributes.
+
+
 ### Comments
 
 In d2 comment lines are started with the character `#`.
@@ -165,6 +172,26 @@ In d2:
 "# Hans, accused of cheating"
 ````
 
+This means that `:comment` is a reserved word in dictim. Your shapes, connections and containers should not have the key `:comment`.
+
+
+### Lists
+
+Lists are a second type of container, for a sequence of elements that should all be put on one line separated by semicolons:
+
+````Clojure
+[:list [:a-shape "A shape"] [:b-shape "B Shape"] [:comment "all on one line"]]
+````
+
+In d2:
+
+````text
+"a-shape: A shape; b-shape: B shape; # all on one line"
+````
+
+Lists may not nest other lists.
+
+In d2, putting elements on one line doesn't have especially meaning except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering).
 
 ### Reserved d2 keywords
 
@@ -176,12 +203,18 @@ The list of reserved keywords:
 
 'shape' 'label' 'source-arrowhead' 'target-arrowhead' 
 'near' 'icon' 'width' 'height' 'constraint' 'direction'
-'style'
+'tooltip' 'style'
 
 and sub-keys of style....
- 'opacity' 'fill' 'stroke' 'stroke-width' 
+
+'opacity' 'fill' 'stroke' 'stroke-width' 
 'stroke-dash' 'border-radius' 'font-color' 'shadow' 
-'multiple' '3d' 'animated' 'link'
+'multiple' '3d' 'animated' 'link' 'filled'
+
+and don't forget the dictim reserved keywords:
+
+`:comment` `:list`
+
 
 For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
 
@@ -194,20 +227,18 @@ In flat dictim, every element is represented by a Clojure map with the same form
 {:type <element type i.e. :shape/:ctr/:conn/:cmt/:attrs>
  :key <key for the element>
  :meta <a map of all other meta data about the element, e.g. it's label and attrs>
- :posn <a vector of integers to help with (re)assembly to dictim>
+ :parent <the key of the parent element (lists and containers)>
  .. <any other keys you'd like to add!>}
 ````
 
 The flat, homogenous nature of the syntax makes it easier to manipulate than dictim.
 
-The `dicitim.flat` namespace has utility functions for disassembling dictim to flat dictim, (re)assembling it and for inserting and deleting elements.
+The `dicitim.flat` namespace has utility functions for flattening and (re)building dictim to\from flat dictim.
 
-`:key` is a key generated for the element. For a shape or container, it is its key. For a connection, the connection information as a vector e.g. `[:a "->" :b]`, for a comment, the comment string itself and for an attribute map, the hash of the map.
+`:key` is a key generated for the element. For a shape or container, it is its key. For a connection, the connection information as a vector e.g. `[:a "->" :b]`, for a comment, the comment string itself, for an attribute map, the map itself and for a list a sequence of the contained elements' keys.
 
 `:meta` is all the other information needed in the 'dictim format (as opposed to 'flat dictim') element. It's a map with up to two keys; `:label` and `:attrs`
 
-`:posn` is created and used by the utility functions in the `dictim.flat` namespace in the process of converting between 'dictim' and 'flat dictim' formats. It is a vector of integers which indicates the element's (nested) position in the equivalent piece of dictim.
-
-Other keys can be inserted into 'dictim flat', perhaps further meta data that you require. They will be ignored when a piece of 'flat dictim'.
+`:parent` is created during the flattening process (dictim -> flat dictim) and use in the rebuilding process.
 
 Please see the [Uitilties](https://github.com/judepayne/dictim/wiki/Utilities) page for more information about working with flat dictim.

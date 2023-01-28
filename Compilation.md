@@ -19,31 +19,7 @@ user> (d2 [:rod "Pets" [:gerbil] [:hamster "Hamster" {:shape "person"}]])
 "rod: Pets {\n  gerbil: \n  hamster: Hamster {\n    shape: person\n  }\n}"
 ```
 
-
-### pre- and post-processing options
-
-Currently there are three keywords that can be passed to `d2` to control the output string:
-
-    :format?    true/ false - is the string properly idented during formatting
-    :tab        an integer  - how many spaces wide is each indentation step
-    :separator  either ';' or '\n' - the separator character between d2 elements
-
-These keywords must be placed in a map which is the first argument to the `d2` function.
-
-```clojure
-user> (d2 {:format? false}
-          [:gerbil] [:hamster "Hamster" {:shape "person"}])
-"gerbil: \nhamster: Hamster {shape: person\n}\n"
-user> (d2 {:format? true}
-          [:gerbil] [:hamster "Hamster" {:shape "person"}])
-"gerbil: \nhamster: Hamster {\n  shape: person\n}"
-;; note the indentation before 'shape'
-
-user> (d2 {:format? false :separator \;}
-          [:gerbil] [:hamster "Hamster" {:shape "person"}])
-"gerbil: ;hamster: Hamster {shape: person;};"
-;; produces a single line string. ';' and '\n' are both valid in d2
-````
+Compiling dictim is fast, supporting the generation of new diagrams quickly.
 
 ### validation
 
