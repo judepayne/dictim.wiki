@@ -23,13 +23,13 @@ true
 A meaningful error will be thrown if a particular element fails validation.
 
 
-## Flat Dictim Utilities
+## Flat Dictim
 
 (Also covered on the [Dictim Syntax](https://github.com/judepayne/dictim/wiki/Dictim-Syntax) page)
 
 Flat dictim is a secondary format (to dictim itself) where every element is represented as a Clojure map with the same set of keys. Flat dictim is easier to work with than dictim itself due to its flat, homogenous nature. Example use cases are for flattening before storing, or flattening in order to insert or delete nodes.
 
-The `dictim.flat` namespace provides a few public functions for working with flat dictim.
+The `dictim.flat` namespace provides two public functions for working with flat dictim.
 
 To convert from dictim to flat dictim, use `flat`
 
