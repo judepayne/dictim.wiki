@@ -19,6 +19,7 @@ Internally, in the codebase, these are called `quickshapes`. It's a less clunky 
 
 When `show-empty-lines?` is `true`, empty lines/ line breaks in the d2 are captured in an `[:empty-lines <n>]` dictim vector, where `<n>` is the nmber of empty lines in a row at that point of the d2.
 
+Use of the `key-fn` optional keyword argument:
 
 ````Clojure
 user> (dictim
@@ -35,4 +36,4 @@ user> (dictim
 
 The syntax of d2 is quite minimal. For example the parser can only tell the difference between shapes and attribute maps by knowing all of the d2 reserved keywords, so again it is worth noting that shapes, connections and containers should nver use keys which are d2 reserved keywords as detailed on the Dictim Syntax wiki page.
 
-Each element in d2 must be separated by a valid separator character, either ; or \n.
+Each element in d2 must be separated by a valid separator character, either `;` or `\n`.
