@@ -1,11 +1,14 @@
 
 Dictim is two formats: 'dictim' and 'flat dictim'. The former is nested and closely matches the structure of d2. 'flat dictim' is produced from a piece of dictim and is represented as a sequence of Clojure maps. Its flat nature makes it easier to manipulate, for example to break apart for storage.
 
+
+
 ## Dictim Syntax
 
 Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
 
 A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
+
 
 
 ### Shapes
@@ -51,6 +54,8 @@ are all valid shapes. The last one denotes that 'personA' is inside a container 
 #### Multi-line labels
 
 For shapes (and connections and containers), if you wish to have a multi-line label, use `\\n` at the desired point in the label string. `\n` must be escaped, so always `\\n`.
+
+
 
 ### Connections
 
@@ -104,6 +109,7 @@ a <- b -> c: children {style.stroke-width: 2}
 Multiple connections have to share the same label and attributes if those are specified.
 
 
+
 ### Containers
 
 The syntax for containers is the same as for shapes, except that at the end you put the set of contained elements, which may be of any number and each of any of the six types.
@@ -139,6 +145,7 @@ family1: The Jones' {
 Containers may nest other containers which may nest ... and so on.
 
 
+
 ### Attributes
 
 We've seen attibutes already; attribute maps can belong to shapes, connections and containers to specify d2 rendering instructions.
@@ -160,6 +167,7 @@ direction: right
 note the lack of brackets in d2 for top level attributes, i.e. those occurring at diagram level.
 
 
+
 ### Comments
 
 In d2 comment lines are started with the character `#`.
@@ -177,6 +185,7 @@ In d2:
 ````
 
 This means that `:comment` is a reserved word in dictim. Your shapes, connections and containers should not have the key `:comment`.
+
 
 
 ### Lists
@@ -197,6 +206,8 @@ Lists may not nest other lists.
 
 In d2, putting elements on one line doesn't have especially meaning except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering).
 
+
+
 ### (Empty) Lines
 
 The goal of this project is to allow for both ways faithful conversion between clojure data structures (e.g. 'dictim') and d2. In d2, to improve readability, you'll often leave empty lines to separate different parts of the file.
@@ -208,6 +219,7 @@ Empty lines are parsed into dictim as:
 ````
 
 where the '1' indicates the number of empty lines at this point.
+
 
 
 ### Reserved d2 keywords
@@ -228,18 +240,21 @@ and sub-keys of style....
 'stroke-dash' 'border-radius' 'font-color' 'shadow' 
 'multiple' '3d' 'animated' 'link' 'filled'
 
+For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
+
+
 and don't forget the dictim reserved keywords:
 
 `:comment` `:list` and `:line`
 
 keywords cannot be used in your shapes, connections and containers.
 
+
+
 ### Types
 
 Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats , booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
 
-
-For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
 
 
 ## Flat Dictim syntax
