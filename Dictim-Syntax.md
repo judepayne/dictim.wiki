@@ -151,13 +151,13 @@ An example is the :direction/ direction: reserved keyword, e.g.
 {:direction "right"}
 ````
 
-which compiles to the d2:
+which compiles to d2:
 
 ````text
 direction: right
 ````
 
-note the lack of brackets in d2 for top level attributes.
+note the lack of brackets in d2 for top level attributes, i.e. those occurring at diagram level.
 
 
 ### Comments
@@ -197,6 +197,19 @@ Lists may not nest other lists.
 
 In d2, putting elements on one line doesn't have especially meaning except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering).
 
+### (Empty) Lines
+
+The goal of this project is to allow for both ways faithful conversion between clojure data structures (e.g. 'dictim') and d2. In d2, to improve readability, you'll often leave empty lines to separate different parts of the file.
+
+Empty lines are parsed into dictim as:
+
+````Clojure
+[:line 1]
+````
+
+where the '1' indicates the number of empty lines at this point.
+
+
 ### Reserved d2 keywords
 
 Something to watch out for!
@@ -217,7 +230,13 @@ and sub-keys of style....
 
 and don't forget the dictim reserved keywords:
 
-`:comment` `:list`
+`:comment` `:list` and `:line`
+
+keywords cannot be used in your shapes, connections and containers.
+
+### Types
+
+Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats , booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
 
 
 For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
