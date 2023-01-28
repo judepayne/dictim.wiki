@@ -21,7 +21,7 @@ user> (d2 [:rod "Pets" [:gerbil] [:hamster "Hamster" {:shape "person"}]])
 
 Larger pieces of dictim have multiple elements, so remember to `apply`!
 
-````
+````clojure
 user=>> (apply d2 '([:cocker "Cocker Spaniel" {:stlye.fill "green"}]
                     [:springer "Springer Spaniel" {:style.fill "'#d6903a'"}]))
 "cocker: Cocker Spaniel  {\n  stlye.fill: green\n}\nspringer: Springer Spaniel  {\n  style.fill: '#d6903a'\n}"
@@ -32,7 +32,7 @@ user=>> ;; hex colors in dictim (& d2) must be quoted. Single quotes are easiest
 
 For multi-line labels on any dictim element, remember to escape, so `\n` should become `\\n`
 
-````
+````clojure
 (apply d2 '([:cocker "Cocker Spaniel" {:style.fill "green"}]
             [:springer "Springer\\nSpaniel" {:style.fill "'#d6903a'"}]))
 ````
