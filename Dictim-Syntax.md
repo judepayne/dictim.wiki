@@ -166,7 +166,19 @@ direction: right
 
 note the lack of brackets in d2 for top level attributes, i.e. those occurring at diagram level.
 
+#### hex colors
 
+Note that because d2 reserves the special character `#` to indicate the start of a comment, hex colors must be either single or double-quoted. e.g.
+
+````Clojure
+{:style.fill "#bfe6a5"}
+````
+
+won't work. Instead do:
+
+````Clojure
+{:style.fill "'#bfe6a5'"}
+````
 
 ### Comments
 

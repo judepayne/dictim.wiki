@@ -1,6 +1,6 @@
 ## What is dictim?
 
-dictim is a bridge between Clojure/script and the d2 declarative diagram language.
+dictim is a bridge between Clojure/script and the d2 and dot declarative diagram languages.
 
 It has several parts:
 
