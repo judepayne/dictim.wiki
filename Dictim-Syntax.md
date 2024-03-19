@@ -31,7 +31,7 @@ which is represented in d2 as:
 personA: Person A {style {fill "red"}}
 ````
 
-The `shape-key` can be either a string or a keyword.
+The `shape-key` can be either a string, a number or a keyword.
 The label should be a string.
 The attribute map should be a map whose keys are either keywords or strings, and whose values are either strings or numbers.
 
