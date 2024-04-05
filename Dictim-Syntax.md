@@ -10,8 +10,12 @@ Dictim is a series of dictim elements - each one closely matching in syntax thei
 A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
 
 
+Other aspects of d2 are supported by dictim as indicated below..
+
 
 ### Shapes
+
+[d2 docs](https://d2lang.com/tour/shapes)
 
 The syntax for a shape is:
 
@@ -58,6 +62,8 @@ For shapes (and connections and containers), if you wish to have a multi-line la
 
 
 ### Connections
+
+[d2 docs](https://d2lang.com/tour/connections)
 
 There are two types of connections; single connections and multiple connections.
 
@@ -109,8 +115,37 @@ a <- b -> c: children {style.stroke-width: 2}
 Multiple connections have to share the same label and attributes if those are specified.
 
 
+#### Connection References
+
+Connection references are a way of referring to a connection that you've already specified, either to style it or null it out.
+
+for example:
+
+````text
+(x -> y)[0].style.stroke: red
+````
+
+in d2 becomes
+
+````Clojure
+{[:x "->" :y [0]] {:style.stroke "red"}}
+````
+
+You can null out a connection reference by
+
+````Clojure
+{[:x "->" :y [0]] nil}
+````
+
+will not be displayed.
+
+> [!NOTE]
+> The d2 docs don't use the 'connection reference' name. They talk about 'referring to connections'
+
 
 ### Containers
+
+[d2 docs](https://d2lang.com/tour/containers)
 
 The syntax for containers is the same as for shapes, except that at the end you put the set of contained elements, which may be of any number and each of any of the six types.
 
@@ -145,8 +180,25 @@ family1: The Jones' {
 Containers may nest other containers which may nest ... and so on.
 
 
+### Special Objects
+
+[d2 docs](https://d2lang.com/tour/text)
+
+Special objects, e.g.:
+- Text & Code
+- Icons & Images
+- SQL Tables
+- UML classes
+- Sequence diagrams
+- Grid diagrams
+
+are all supported via the dictim equivalent of the relevant d2 syntax.
+
+
 
 ### Attributes
+
+[d2 docs](https://d2lang.com/tour/style)
 
 We've seen attibutes already; attribute maps can belong to shapes, connections and containers to specify d2 rendering instructions.
 
@@ -265,9 +317,34 @@ keywords cannot be used in your shapes, connections and containers.
 
 
 
+
+
 ### Types
 
 Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats , booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
+
+
+### In Depth
+
+#### Classes
+
+
+#### Vars
+
+
+#### Globs
+
+[d2 documentation](https://d2lang.com/tour/globs)
+
+
+#### Imports
+
+[d2 documentation](https://d2lang.com/tour/imports)
+
+Imports in d2 are represented by the `@` symbol which is compiled and parsed by dictim.
+
+
+#### Layers, scenarios and steps
 
 
 
