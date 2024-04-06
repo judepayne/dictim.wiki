@@ -1,13 +1,16 @@
 
-Dictim is two formats: 'dictim' and 'flat dictim'. The former is nested and closely matches the structure of d2. 'flat dictim' is produced from a piece of dictim and is represented as a sequence of Clojure maps. Its flat nature makes it easier to manipulate, for example to break apart for storage.
+The syntax of dictim closely resembles that of d2. It is intended to be easy to read across between the two. dictim is nested format like d2. The [dictim.graph library](https://github.com/judepayne/dictim.graph) is one way of easily producing dictim by modelling as a graph.
+dictim has a second format, called flat dictim, which is covered at the bottom of this document. Its flat structure makes it easier to manipulate, for example to break part for storage.
 
 
 
 ## Dictim Syntax
 
-Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The d2 [tour](https://d2lang.com/tour/intro) explains the semantics of the language.
+Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The [d2 tour](https://d2lang.com/tour/intro) explains the strcutre and semantics of the d2 language.
 
 A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
+
+All but attributes are modelled using Clojure vectors - they produce objects in the diagram when dictim is compiled to d2 and converted into an image. Attributes on the other hand are for styling how objects are rendered and are modelled as Clojure maps. Just remember; vectors for objects and maps for styling objects.
 
 
 Other aspects of d2 are supported by dictim as indicated below..
@@ -54,6 +57,35 @@ Examples with the optional parts missing:
 ````
 
 are all valid shapes. The last one denotes that 'personA' is inside a container called `people`
+
+d2 offers a shortcut for creating a shape and styling one aspect of it at the same time.
+
+for example:
+
+````text
+aShape.style.fill: red
+````
+
+which when parsed into dictim becomes
+
+````Clojure
+["aShape" {"style.fill" "red"}]
+````
+
+#### Strictness of conversion
+
+As a text format, d2 is quite free-form and occasionally offers more than one way to express the same thing. That means that when you round-trip dictim to d2 and back again (by compiling to d2, then parsing to dictim) you might not get the same as the original, even though semantically it's the same.
+
+For example, let's compile a dictim shape to d2 and then parse it back
+
+````Clojure
+=> (dictim (d2 [:aShape.style.fill "red"]))
+(["aShape" {"style.fill" "red"}])
+````
+
+Note how the attributes are put into their own map on the way back.
+
+Clojure keywords are converted to strings for d2 and not automatically converted back again, although you can control this behaviour by passing a `key-fn` to the `dictim` function that handles parsing.
 
 #### Multi-line labels
 
@@ -140,7 +172,7 @@ You can null out a connection reference by
 will not be displayed.
 
 > [!NOTE]
-> The d2 docs don't use the 'connection reference' name. They talk about 'referring to connections'
+> The d2 docs don't use the 'connection reference' name, rather they talk about 'referring to connections'
 
 
 ### Containers
@@ -232,7 +264,7 @@ won't work. Instead do:
 {:style.fill "'#bfe6a5'"}
 ````
 
-which could be equivalently expressed as:
+which could be equivalently expressed as a nested version:
 
 ````Clojure
 {:style {
@@ -246,6 +278,8 @@ d2's Classes and Vars are also modelled as special maps which resemble an attrib
 #### Classes
 
 [d2 docs](https://d2lang.com/tour/classes)
+
+`classes` is a reserved word in d2 and in dictim.
 
 This d2 class definition:
 
@@ -289,6 +323,28 @@ As per d2, a class definition is later used on a shape, container or edge, for e
 
 [d2 docs](https://d2lang.com/tour/vars)
 
+`vars` is a reserved word in d2 and in dictim.
+
+This d2 var definition:
+
+````text
+vars: {
+  server-name: Cat
+}
+````
+
+is equivalent to the dictim
+
+````Clojure
+{"vars" {"server-name" "Cat"}}
+````
+
+Substitutions in dictim are the same as in d2. For example, substituting the above var into a shape's label
+
+````Clojure
+server2: ${server-name}-2
+````
+
 
 ### Comments
 
@@ -326,8 +382,17 @@ In d2:
 
 Lists may not nest other lists.
 
+
 In d2, putting elements on one line doesn't have especially meaning except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering).
 
+
+In d2, this is a top level list. i.e. it occupies its own line in a d2 text file. There are inner lists as well in d2, which are surrounded by square brackets.
+
+We've seen an example of an inner-list already, with this shape, x, that participates in two styling classes
+
+````Clojure
+{"x.class" [:list "uno" "dos"]}
+````
 
 
 ### Empty Lines
@@ -356,20 +421,23 @@ The list of reserved keywords:
 
 'shape' 'label' 'source-arrowhead' 'target-arrowhead' 
 'near' 'icon' 'width' 'height' 'constraint' 'direction'
-'tooltip' 'style'
+'tooltip' 'style' 'class' 'grid-rows' 'grid-columns'
+'link'
 
 and sub-keys of style....
 
 'opacity' 'fill' 'stroke' 'stroke-width' 
 'stroke-dash' 'border-radius' 'font-color' 'shadow' 
-'multiple' '3d' 'animated' 'link' 'filled'
+'multiple' '3d' 'animated' 'link' 'filled' 'fill-pattern'
+'underline' 'double-border' 'bold' 'italic' 'animated'
+'text-transform'
 
 For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
 
 
 and don't forget the dictim reserved keywords:
 
-`:comment` `:list` and `:line`
+`:comment` `:list` and `:empty-lines`
 
 keywords cannot be used in your shapes, connections and containers.
 
