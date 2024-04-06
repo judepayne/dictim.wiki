@@ -232,6 +232,64 @@ won't work. Instead do:
 {:style.fill "'#bfe6a5'"}
 ````
 
+which could be equivalently expressed as:
+
+````Clojure
+{:style {
+          :fill "'#bfe6a5'"
+	}
+}
+````
+
+d2's Classes and Vars are also modelled as special maps which resemble an attribute map.
+
+#### Classes
+
+[d2 docs](https://d2lang.com/tour/classes)
+
+This d2 class definition:
+
+````text
+classes: {
+  uno: {
+    label: load balancer
+    width: 100
+    height: 200
+    style: {
+      stroke-width: 0
+      fill: '#44C7B1'
+    }
+  }
+  dos: {
+    label: dos
+  }
+}
+````
+
+which be represented in dictim as
+
+````Clojure
+{"classes"
+  {"uno"
+   {"label" "load balancer",
+    "width" 100,
+    "height" 200,
+    "style" {"stroke-width" 0, "fill" "'#44C7B1'"}}}}
+````
+
+As per d2, a class definition is later used on a shape, container or edge, for example in dictim.
+
+````Clojure
+{"x.class" [:list "uno" "dos"]}
+````
+
+
+
+#### Vars
+
+[d2 docs](https://d2lang.com/tour/vars)
+
+
 ### Comments
 
 In d2 comment lines are started with the character `#`.
@@ -326,11 +384,6 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 
 ### In Depth
 
-#### Classes
-
-
-#### Vars
-
 
 #### Globs
 
@@ -346,6 +399,39 @@ Imports in d2 are represented by the `@` symbol which is compiled and parsed by 
 
 #### Layers, scenarios and steps
 
+
+
+### Gotchas
+
+d2 is a text format so can be a bit looser in it's syntax than a data format. There are a small number of gotchas to be aware of.
+
+#### Composites: Shape or attribute?
+
+d2 allows for a shape and one styling attribute to be specified all in one go:
+
+````text
+aShape.style.fill: red
+````
+
+Is this a shape or an attribute? Dictim decides that since this line of d2 would result in a shape being displayed in the resultant diagram, its *purpose* is to be a **shape**, therefore the dictim equivalent is:
+
+````Clojure
+["aShape" {"style.fill" "red"}]
+````
+
+However the d2
+
+````text
+*Shape.style.fill: red
+````
+
+would not produce a shape in the diagram. It's *purpose* is to style and the dictim equivalent is:
+
+````Clojure
+{"*Shape.style.fill" "red"}
+````
+
+i.e. it's an attribute.
 
 
 ## Flat Dictim syntax
