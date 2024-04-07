@@ -22,7 +22,7 @@ Internally, in the codebase, these are called `quickshapes`. It's a less clunky 
 
 #### show-empty-lines?
 
-When `show-empty-lines?` is `true`, empty lines/ line breaks in the d2 are captured in an `[:empty-lines <n>]` dictim vector, where `<n>` is the nmber of empty lines in a row at that point of the d2.
+When `retain-empty-lines?` is `true`, empty lines/ line breaks in the d2 are captured in an `[:empty-lines <n>]` dictim vector, where `<n>` is the nmber of empty lines in a row at that point of the d2.
 
 #### Example of using keyword arguments
 

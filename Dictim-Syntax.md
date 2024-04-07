@@ -1,4 +1,3 @@
-
 The syntax of dictim closely resembles that of d2. It is intended to be easy to read across between the two. dictim is nested format like d2. The [dictim.graph library](https://github.com/judepayne/dictim.graph) is one way of easily producing dictim by modelling as a graph.
 dictim has a second format, called flat dictim, which is covered at the bottom of this document. Its flat structure makes it easier to manipulate, for example to break part for storage.
 
@@ -407,7 +406,7 @@ Empty lines are parsed into dictim as:
 
 where the '1' indicates the number of empty lines at this point.
 
-Whether `empty-lines` are captured during parsing is an option. Please see the parsing page for details.
+Whether `empty-lines` are captured during parsing is an option (defaulted to not). Please see the parsing page for details.
 
 
 
@@ -442,9 +441,6 @@ and don't forget the dictim reserved keywords:
 keywords cannot be used in your shapes, connections and containers.
 
 
-
-
-
 ### Types
 
 Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats , booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
@@ -457,6 +453,32 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 
 [d2 documentation](https://d2lang.com/tour/globs)
 
+In d2, a wildcard character '*' is called a glob.
+
+globs may be used in two different positions in d2 and dictim.
+
+In attributes, when trying to apply a style to more than one object. For example in the dictim
+
+````Clojure
+[:aShape] [:bShape] {:*Shape.style.fill "red"}
+````
+
+would cause both shapes to have a red fill.
+
+The `&` character can be used to filter where the style is applied as per the d2 docs.
+
+Secondly, in connection keys to indicate multiple connections. The dictim elements
+
+````Clojure
+["zone-A"
+  ["machine A"]
+  ["machine B" ["submachine A"] ["submachine B"]]]
+["zone-A.**" "->" "load balancer"]
+````
+
+indicates that there should be connections between all three shapes in zone-A and load balancer.
+
+
 
 #### Imports
 
@@ -466,6 +488,8 @@ Imports in d2 are represented by the `@` symbol which is compiled and parsed by 
 
 
 #### Layers, scenarios and steps
+
+Layers, scenarios and steps are modelled in dictim as normal containers whose key is either `layers`, `scenarios` or `steps`
 
 
 
