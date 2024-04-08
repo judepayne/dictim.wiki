@@ -1,4 +1,20 @@
 
+## Conversion to/ from json
+
+The `dictim.json` names provides two public functions `to-json` and `from-json` for converting dictim to json and back.
+Under the covers, the Cheshire library is used.
+
+Although dictim is made up of regular nested Clojure data structures and usually conversion to/ from json is simple for Clojure programmers, dictim's syntax has one gotcha; connection-references are in a map and the key is a vector, for example
+
+````Clojure
+{[:x "->" :y [0]] {:style.stroke "red"}}
+````
+
+Json does not allow arrays (or maps) as keys, so special processing is necessary in the `from-json` function.
+
+Please see the Dictim Syntax wiki page for more details on connection references.
+
+
 ## Validation
 
 The `dictim.validate` namespace provides the functions `valid?` and `all-valid?` for validating dictim. The first for a single element, the second for a collection of multiple elements.
