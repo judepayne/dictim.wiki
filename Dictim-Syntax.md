@@ -4,6 +4,37 @@ dictim has a second format, called flat dictim, which is covered at the bottom o
 ### Contents
 
 [Shapes](#Shapes)
+
+[Connections](#Connections)
+
+[Containers](#Containers)
+
+[Special Objects](#Special-Objects)
+
+[Attributes](#Attributes)
+
+  [Classes](#Classes)
+
+  [Vars](#Vars)
+
+[Comments](#Comments)
+
+[Lists](#Lists)
+
+[Empty Lines](#Empty-Lines)
+
+[Reserved d2 keywords](#Reserved-d2-keywords)
+
+[Types](#Types)
+
+[In Depth](#In-Depth)
+
+  [Globs](#Globs)
+
+  [Imports](#Imports)
+
+[Gotchas](#Gotchas)
+
 [Flat Dictim Syntax](#Flat-Dictim-syntax)
 
 ## Dictim Syntax
