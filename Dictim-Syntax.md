@@ -1,7 +1,10 @@
 The syntax of dictim closely resembles that of d2. It is intended to be easy to read across between the two. dictim is nested format like d2. The [dictim.graph library](https://github.com/judepayne/dictim.graph) is one way of easily producing dictim by modelling as a graph.
 dictim has a second format, called flat dictim, which is covered at the bottom of this document. Its flat structure makes it easier to manipulate, for example to break part for storage.
 
+### Contents
 
+[Shapes](#Shapes)
+[Flat Dictim Syntax](#Flat-Dictim-syntax)
 
 ## Dictim Syntax
 
