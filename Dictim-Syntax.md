@@ -146,7 +146,7 @@ a <- b -> c: children {style.stroke-width: 2}
 Multiple connections have to share the same label and attributes if those are specified.
 
 
-#### Connection References
+#### Referencing connections
 
 Connection references are a way of referring to a connection that you've already specified, either to style it or null it out.
 
@@ -159,19 +159,21 @@ for example:
 in d2 becomes
 
 ````Clojure
-{[:x "->" :y [0]] {:style.stroke "red"}}
+[:x "->" :y [0] {:style.stroke "red"}]
 ````
+
+where the index `0` would refer to the first occurence of the connection `x -> y` in the d2 text.
+
+An index of a connection reference can also be a glob `*` when you wish to refer to all connections.
+
 
 You can null out a connection reference by
 
 ````Clojure
-{[:x "->" :y [0]] nil}
+[:x "->" :y [0] nil]
 ````
 
 will not be displayed.
-
-> [!NOTE]
-> The d2 docs don't use the 'connection reference' name, rather they talk about 'referring to connections'
 
 
 ### Containers
