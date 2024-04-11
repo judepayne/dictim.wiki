@@ -19,6 +19,7 @@ dictim has a second format, called flat dictim, which is covered at the bottom o
   - [Globs](#Globs)
   - [Imports](#Imports)
 - [Gotchas](#Gotchas)
+- [Json syntax](#Json-syntax)
 - [Flat Dictim Syntax](#Flat-Dictim-syntax)
 
 ## Dictim Syntax
@@ -544,6 +545,53 @@ would not produce a shape in the diagram. It's *purpose* is to style and the dic
 ````
 
 i.e. it's an attribute.
+
+
+## Json syntax
+
+dictim is made from plain Clojure data structures; vectors and maps which have their json equivalents as arrays and objects. Clojure dictim and Json dictim therefore look very close and have the same syntax; only the format is a little bit different.
+
+For example, the dictim to describe a shape and a container:
+
+````Clojure
+[:family1 "The Jones'" {:style {:fill "red"}}
+  [:personA "Henrick"]
+  [:personB "Michael"]
+  [:personA "--" :personB "brothers"]]
+````
+
+in json becomes
+
+````text
+[
+  [
+    "aShape"
+  ]
+  [
+    "family1",
+    "The Jones'",
+    {
+      "style": {
+	"fill": "red"
+      }
+    },
+    [
+      "personA",
+      "Henrick"
+    ],
+    [
+      "personB",
+      "Michael"
+    ],
+    [
+      "personA",
+      "--",
+      "personB",
+      "brothers"
+    ]
+  ]
+]
+````
 
 
 ## Flat Dictim syntax
