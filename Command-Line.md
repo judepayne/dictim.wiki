@@ -108,5 +108,5 @@ dictim -c '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wis
 
 You'll get an svg image like this
 
-<img src="img/cmd1.svg" width="200">
+<img src="img/cmd1.svg" width="400">
 
