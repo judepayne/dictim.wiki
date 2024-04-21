@@ -11,3 +11,5 @@ Pages:
 ### [Parsing](https://github.com/judepayne/dictim/wiki/Parsing)
 
 ### [Utilities](https://github.com/judepayne/dictim/wiki/Utilities)
+
+### [Command Line Tool](https://github.com/judepayne/dictim/wiki/Command-Line)
