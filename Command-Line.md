@@ -45,7 +45,7 @@ This will build a `dictim.jar` in the repo folder which you can run by
 bb dictim.jar -h
 ````
 
-(to see the help)
+(to see the help)  
 
 
 ### Using the dictim command line tool
@@ -55,30 +55,34 @@ Here's the help of the dictim tool
 ````bash
   -c, --compile Compiles supplied dictim to d2
                 The value supplied to --compile may be either
-                  - a edn string (in single quotes)
-                  - a file containing edn. Prefix the file name with '@'
-                  - ommitted in which case stdin is read
+                  - a edn/ json dictim syntax string (in single quotes)
+                  - ommitted in which case *std-in* is read
 		  
   -p, --parse   Parses supplied d2 into dictim
                 The value supplied to --parse may be either
                   - a d2 string (in single quotes)
-                  - a file containing d2. Prefix the file name with '@'
                   - ommitted in which case *std-in* is read
                 --parse has various supplemental flags:
       --k       Convert keys to keywords when parsing d2 to dictim syntax edn
       --j       Converts the output of parse to dictim syntax json
       --b       Additional to  -j: prettifies the json output of parse
       
+  -w, --watch   Watches an edn/ json dictim syntax file and serves the resultant diagram in your default browser.
+                (watch requires d2 to be installed and available on your path)
+                watch has two sub option d2 settings, layout and theme:
+  -l, --layout  d2 layout engine name; dagre/ elk/ tala
+  -t, --theme   d2 theme id. See https://d2lang.com/tour/themes
+  
   -v, --version Returns the version of dictm
   
   -h, --help    Displays this help
 ````
 
-The main functions are `--compile` (or `-c`) and `--parse` (or `-p`)
+The main functions are `--compile` (or `-c`), `--parse` (or `-p`) and `--watch` (or `-w`)
 
 #### Compile
 
-Compile accepts either a string, or a file name that should be prefixed with the `@` character, or if you omit the argument then standdard in is read.
+Compile accepts either a string, or if the arguement is omitted, then standard in is read.
 
 Examples at the terminal command line:
 
@@ -103,10 +107,77 @@ If you feed this to d2 and then on to a file
 dictim -c '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])' | d2 - >> out.svg
 ````
 
-(the d2 tool uses `-` to represent stdin and stdout.
+(the d2 tool uses `-` to represent stdin and stdout.)
 
 
 You'll get an svg image like this
 
 <img src="img/cmd1.svg" width="400">
 
+
+To pass the contents of a file to `compile`
+
+````bash
+$ dictim -c < my_diagram_definition.edn
+...
+````
+
+#### Parse
+
+Like `compile` `parse` accepts either a string or if the argument is omitted standard in is read.
+
+````bash
+$ dictim -p 'aShape: I am a Shape'
+["aShape" "I am a Shape"]
+````
+
+`parse` has three additional flags that should be placed before `-p`/`--parse` if required.
+
+`-k` converts keys to keywords, sometimes required in edn output, as dictim is agnostic to whether shape/ container/ connection keys are keywords or strings.
+
+````bash
+$ dictim -k --parse 'aShape: I am a Shape'
+[:aShape "I am a Shape"]
+````
+
+`-j` converts the parsed dictim to json format.
+
+````bash
+$ dictim -j -p 'aShape: I am a Shape'
+[ [ "aShape", "I am a Shape" ] ]
+````
+
+and `-b` beautifies/ prettifies the json which can be useful when parsing larger pieces of d2.
+
+Like compile, when when the argument to `parse` is omitted, standard in is read.
+
+```bash
+$ dictim -j -b --parse < the_d2.d2
+...
+````
+
+#### Watch
+
+`watch` compiles the contents of the dictim syntax edn/ json file specified to d2 and uses the d2 executable (which must be installed and on your path) to convert to an svg diagram which is displayed in the default browser. Further, when the file is changed, it will recompile and update the diagram.
+
+`watch` is useful for building up a dictim syntax diagram by hand and playing around with dictim.
+
+
+for example
+
+
+````bash
+$ dictim  -w out.edn                 
+success: successfully compiled - to - in 80.909416ms      ;; msg from d2
+success: successfully compiled - to - in 83.788834ms      ;; msg from d2
+[10:59:42] broadcasting update                            ;; msg from dictim watch
+...
+````
+
+When `watch` is running, you'll see a mix of messages from the d2 executable and a `broadcasting update` message from the dictim command line tool when the file is changed.
+
+
+If the syntax of the dictim in the file is incorrect, you'll see an error message in the browser window.
+
+
+Two subcommands are available with `watch`; `--layout`/`-l` and `--theme`/`-t` which are passed into the d2 executable. These set d2's layout engine and (coloring) theme.
