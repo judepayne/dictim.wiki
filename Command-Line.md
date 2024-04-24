@@ -72,6 +72,7 @@ Here's the help of the dictim tool
                 watch has two sub option d2 settings, layout and theme:
   -l, --layout  d2 layout engine name; dagre/ elk/ tala
   -t, --theme   d2 theme id. See https://d2lang.com/tour/themes
+  -s, --scale   determines the svg scaling factor used by d2. default is 1.2
   
   -v, --version Returns the version of dictm
   
@@ -180,4 +181,4 @@ When `watch` is running, you'll see a mix of messages from the d2 executable and
 If the syntax of the dictim in the file is incorrect, you'll see an error message in the browser window.
 
 
-Two subcommands are available with `watch`; `--layout`/`-l` and `--theme`/`-t` which are passed into the d2 executable. These set d2's layout engine and (coloring) theme.
+Three subcommands are available with `watch`; `--layout`/`-l`, `--theme`/`-t` and `--scale`/`-s` which are passed into the d2 executable. These set d2's layout engine, (coloring) theme and scaling factor of the svg displayed in the browser.
