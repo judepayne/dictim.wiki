@@ -1,5 +1,20 @@
-The syntax of dictim closely resembles that of d2. It is intended to be easy to read across between the two. dictim is nested format like d2. The [dictim.graph library](https://github.com/judepayne/dictim.graph) is one way of easily producing dictim by modelling as a graph.
-dictim has a second format, called flat dictim, which is covered at the bottom of this document. Its flat structure makes it easier to manipulate, for example to break part for storage.
+### Terminology
+
+'dictim syntax' is a data format which is a subset of Clojure's edn data format for specifying a diagram.
+
+'dictim format' a diagram specified in dictim syntax may be specified in either edn or json. They are equivalent.
+
+### Overview
+
+The syntax of dictim closely resembles that of d2's text language. It is intended to be easy to read across between the two. dictim is nested format like d2.
+It also closely resembles that of graphviz' dot language (which is itself similar to d2). In the specification below, it is called out when a particular feature is d2 only.
+
+If dictim's nested syntax is not what you require, there are two other options:
+
+- The [dictim.graph library](https://github.com/judepayne/dictim.graph) allows you to specify a diagram as a graph. The graph ddefinition is then converted to dictim syntax.
+
+
+- dictim itself (i.e. this library) has a second syntax, called 'flat dictim' (which is covered at the bottom of this document). Its flat structure makes it easier to manipulate for some use cases, e.g. to break part for storage, than dictim's nested syntax.
 
 ### Contents
 
@@ -22,7 +37,7 @@ dictim has a second format, called flat dictim, which is covered at the bottom o
 - [Json syntax](#Json-syntax)
 - [Flat Dictim Syntax](#Flat-Dictim-syntax)
 
-## Dictim Syntax
+## Dictim Syntax Specification
 
 Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The [d2 tour](https://d2lang.com/tour/intro) explains the strcutre and semantics of the d2 language.
 
@@ -167,6 +182,9 @@ Multiple connections have to share the same label and attributes if those are sp
 
 #### Referencing connections
 
+[!Note]
+This part of the dictim syntax applies to d2 only
+
 Connection references are a way of referring to a connection that you've already specified, either to style it or null it out.
 
 for example:
@@ -234,6 +252,9 @@ Containers may nest other containers which may nest ... and so on.
 
 ### Special Objects
 
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
+
 [d2 docs](https://d2lang.com/tour/text)
 
 Special objects, e.g.:
@@ -297,6 +318,9 @@ d2's Classes and Vars are also modelled as special maps which resemble an attrib
 
 #### Classes
 
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
+
 [d2 docs](https://d2lang.com/tour/classes)
 
 `classes` is a reserved word in d2 and in dictim.
@@ -340,6 +364,9 @@ As per d2, a class definition is later used on a shape, container or edge, for e
 
 
 #### Vars
+
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2 docs](https://d2lang.com/tour/vars)
 
@@ -414,6 +441,9 @@ We've seen an example of an inner-list already, with this shape, x, that partici
 {"x.class" [:list "uno" "dos"]}
 ````
 
+[!Note]
+Inner lists are not allowed in dot
+
 
 ### Empty Lines
 
@@ -472,6 +502,9 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 
 #### Globs
 
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
+
 [d2 documentation](https://d2lang.com/tour/globs)
 
 In d2, a wildcard character '*' is called a glob.
@@ -502,6 +535,9 @@ indicates that there should be connections between all three shapes in zone-A an
 
 
 #### Imports
+
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2 documentation](https://d2lang.com/tour/imports)
 
@@ -547,9 +583,9 @@ would not produce a shape in the diagram. It's *purpose* is to style and the dic
 i.e. it's an attribute.
 
 
-## Json syntax
+## dictim syntax in json format
 
-dictim is made from plain Clojure data structures; vectors and maps which have their json equivalents as arrays and objects. Clojure dictim and Json dictim therefore look very close and have the same syntax; only the format is a little bit different.
+dictim is made from plain Clojure data structures; vectors and maps which have their json equivalents as arrays and objects. Edn dictim and Json dictim therefore look very close and have the same syntax; only the format is different.
 
 For example, the dictim to describe a shape and a container:
 
@@ -595,7 +631,7 @@ in json becomes
 
 The Utilities page details how to convert to/ from json.
 
-## Flat Dictim syntax
+## Flat Dictim Syntax Specification
 
 In flat dictim, every element is represented by a Clojure map with the same form:
 
