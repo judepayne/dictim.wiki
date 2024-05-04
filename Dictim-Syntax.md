@@ -7,7 +7,7 @@
 ### Overview
 
 The syntax of dictim closely resembles that of d2's text language. It is intended to be easy to read across between the two. dictim is nested format like d2.
-It also closely resembles that of graphviz' dot language (which is itself similar to d2). In the specification below, it is called out when a particular feature is d2 only.
+It also closely resembles that of graphviz' dot language (which is itself similar to d2). In the specification below, it is called out when a particular feature is d2 only. Dictim's primary target is d2, with dot secondary.
 
 If dictim's nested syntax is not what you require, there are two other options:
 
@@ -18,6 +18,7 @@ If dictim's nested syntax is not what you require, there are two other options:
 
 ### Contents
 
+- [Elements](#Elements)
 - [Shapes](#Shapes)
 - [Connections](#Connections)
 - [Containers](#Containers)
@@ -43,11 +44,14 @@ Dictim is a series of dictim elements - each one closely matching in syntax thei
 
 A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
 
-All but attributes are modelled using Clojure vectors - they produce objects in the diagram when dictim is compiled to d2 and converted into an image. Attributes on the other hand are for styling how objects are rendered and are modelled as Clojure maps. Just remember; vectors for objects and maps for styling objects.
+All but attributes are modelled using Clojure vectors - they produce objects in the diagram when dictim is compiled to d2 and converted into an image. Attributes on the other hand are for styling how objects are rendered and are modelled as Clojure maps. Just remember; vectors for objects and maps for styling objects. Every good rule has an exception, and Vars which are d2's variables are modelled in dictim as maps, but may be used to specify both rendering/styling information and data.
 
 
-Other aspects of d2 are supported by dictim as indicated below..
+### Elements
 
+A collection of dictim element is modlled as a Clojure list, `(..elements..)`.
+
+This is the only time that a Clojure list is used in the dictim syntax.
 
 ### Shapes
 
@@ -316,6 +320,8 @@ which could be equivalently expressed as a nested version:
 
 d2's Classes and Vars are also modelled as special maps which resemble an attribute map.
 
+Please note that in dictim, attributes that exist as standalone elements at the top level of a set of elements are sometimes called 'directives'.
+
 #### Classes
 
 [!Note]
@@ -465,7 +471,7 @@ Whether `empty-lines` are captured during parsing is an option (defaulted to not
 
 Something to watch out for!
 
-d2 has a number of reserved keywords which are worth avoiding when you name the keys in shapes and containers.
+d2 has a number of reserved keywords for use only in attributes which are worth avoiding when you name the keys in shapes and containers.
 
 The list of reserved keywords:
 
@@ -491,6 +497,8 @@ and don't forget the dictim reserved keywords:
 
 keywords cannot be used in your shapes, connections and containers.
 
+For dot, Dictim does not currently check against Graphviz' reserved attribute keywords during compilation.
+
 
 ### Types
 
@@ -503,7 +511,9 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 #### Globs
 
 [!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+Globs/asterisks and ampersands are not valid syntax in shape, container, connection keys in the dot language.
+In labels, they are fine.
+
 
 [d2 documentation](https://d2lang.com/tour/globs)
 
@@ -537,7 +547,7 @@ indicates that there should be connections between all three shapes in zone-A an
 #### Imports
 
 [!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+This d2 symbol to denote an import '@' is not permitted in dot as a shape/ container/ connection key.
 
 [d2 documentation](https://d2lang.com/tour/imports)
 
