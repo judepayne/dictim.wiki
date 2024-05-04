@@ -57,7 +57,7 @@ Conditions can use "and" and "or" operators and be arbitrarily nested. For insta
 
 is a valid condition.
 
-
+Rather than just `"="`, you can also use any of the comparators `"="` `"!="` `"contains"` `"doesnt-contains"` `">"` `"<"` `"<="` `">="`
 
 ### Removing styles
 
