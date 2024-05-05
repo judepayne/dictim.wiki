@@ -1,13 +1,13 @@
 
 ## Templates
 
-Templates are a way to separately handle the data part of a piece of data from the attributes that control how it is rendered.
+Templates are a way to separately handle the structual part of a dictim diagram spec (e.g. the shapes, containers and connections) from the attributes that control how it is styled.
 
 The `dictim.template` namespace has two core functions.
 
-### Adding a styling template to a piece of dictim.
+### Adding a styling template to a dictim diagram spec
 
-`add-styles` is a function that takes a piece of dictim, and template and directives and merges them together into the final dictim, ready for conversion into d2 (or dot).
+`add-styles` is a function that takes a piece of dictim, a template and directives and merges them together into the final dictim, ready for conversion into d2 (or dot).
 
 A template is in essence a function that selectively adds attrs to the elements in the dictim according to conditions that you define.
 
@@ -37,9 +37,9 @@ Always put the more specific conditions first.
 Directives are top level attrs that should be added to the sequence of dictim elements, for example `vars`, `classes`, `direction` etc and are expressed as a single map.
 
 
-When a tempplate and (optionally) directives are supplied to `add-styles` along with a piece of dictim, the template function is used to 'decoarate' the dictim and directives are added in at the end.
+When a tempplate and (optionally) directives are supplied to `add-styles` along with a diagram spec, the template function is used to 'decoarate' the dictim and directives are added in at the end.
 
-A template does not need to be supplied as a function. For over the wire scenarios, a simple data format can be used to express conditions. For example the above template can be rewritten as:
+A template does not need to be supplied as a function. For over the wire scenarios, a simple data format can be used to express the test to be applied to each element. For example the above template can be rewritten as:
 
 ````clojure
 (def my-template
@@ -49,7 +49,7 @@ A template does not need to be supplied as a function. For over the wire scenari
 
 i.e. as a sequence of <condition> <attr> pairs.
 
-Conditions can use "and" and "or" operators and be arbitrarily nested. For instance:
+Tests can use "and" and "or" operators and be arbitrarily nested. For instance:
 
 ````clojure
 ["and" ["=" "label" "application"] ["or" ["=" "key" "p_110"] ["=" "key" "p_113"]]]
@@ -57,7 +57,64 @@ Conditions can use "and" and "or" operators and be arbitrarily nested. For insta
 
 is a valid condition.
 
-Rather than just `"="`, you can also use any of the comparators `"="` `"!="` `"contains"` `"doesnt-contains"` `">"` `"<"` `"<="` `">="`
+
+Available comparators are: `"="` `"!="` and `"matches"`
+
+A `"matches"` test takes the form:
+
+````clojure
+["matches" <accessor> <regex-string>]
+````
+
+for example
+
+````clojure
+["matches" "label" "Se.+"]
+````
+
+would form a regex from `"Se.+"` ('Se' followed by one or more characters of type) and attempt to match the label of each element in the dictim diagram spec as it is walked by `add-styles`.
+
+
+Here's an example of styling a diagram spec.
+
+````clojure
+user> (require '[dictim.template :as tmp])
+nil
+user> (def edn
+	'(["Process View"
+	   ["p113"
+	    ["app14149" "Solar Wind"]
+	    ["app14027" "Leventine Sky"]]
+	   ["p114"
+	    ["app14181" "eBed"]
+	    ["app14029" "Storm"]]
+	   ["p113" "->" "p114" "various flows"]]))
+#'user/edn
+user> (def template
+         '(["and" ["=" "element-type" "shape"]
+             ["or" ["=" "key" "app14181"] ["=" "key" "app14027"]]] {:class "lemony"}
+           ["and" ["=" "element-type" "shape"]] {:style {:fill "'#f7f6f5'"}}))
+#'user/template
+user> (def dirs
+        {:direction :right
+         :classes
+         {"lemony"
+          {:style
+           {:fill "'#ebe96e'"
+            :border-radius 5}}}})
+#'user/dirs
+user> (tmp/add-styles edn template dirs)
+({:direction :right}
+ {:classes {"lemony" {:style {:fill "'#ebe96e'", :border-radius 5}}}}
+ ["Process View"
+  ["p113"
+   ["app14149" "Solar Wind" {:style {:fill "'#f7f6f5'"}}]
+   ["app14027" "Leventine Sky" {:class "lemony"}]]
+  ["p114"
+   ["app14181" "eBed" {:class "lemony"}]
+   ["app14029" "Storm" {:style {:fill "'#f7f6f5'"}}]]
+  ["p113" "->" "p114" "various flows"]])
+````
 
 ### Removing styles
 
