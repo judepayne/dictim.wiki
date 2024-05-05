@@ -27,6 +27,7 @@
     -  [`postwalk-dictim`](#dictim.template/postwalk-dictim) - Similar to clojure.walk/postwalk but for dictim.
     -  [`prewalk-dictim`](#dictim.template/prewalk-dictim) - Similar to clojure.walk/prewalk but for dictim.
     -  [`remove-styles`](#dictim.template/remove-styles) - removes all maps from the nested form.
+    -  [`test`](#dictim.template/test) - Checks that that *elem* conforms to the tests.
     -  [`valid-test?`](#dictim.template/valid-test?) - Returns true if a data-form test is valid.
     -  [`walk-dictim`](#dictim.template/walk-dictim) - Similar to clojure.walk/walk but refined for dictim.
 
@@ -234,7 +235,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
        Attributes are supplied using standard dictim, e.g. `{:style.fill "red"}`
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L285-L329">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L286-L330">Source</a></sub></p>
 
 ## <a name="dictim.template/attrs">`attrs`</a><a name="dictim.template/attrs"></a>
 ``` clojure
@@ -294,7 +295,7 @@ Returns the label of a dictim element
 ```
 
 Similar to clojure.walk/postwalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L267-L270">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L268-L271">Source</a></sub></p>
 
 ## <a name="dictim.template/prewalk-dictim">`prewalk-dictim`</a><a name="dictim.template/prewalk-dictim"></a>
 ``` clojure
@@ -303,7 +304,7 @@ Similar to clojure.walk/postwalk but for dictim.
 ```
 
 Similar to clojure.walk/prewalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L273-L276">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L274-L277">Source</a></sub></p>
 
 ## <a name="dictim.template/remove-styles">`remove-styles`</a><a name="dictim.template/remove-styles"></a>
 ``` clojure
@@ -314,7 +315,17 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L332-L350">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L333-L351">Source</a></sub></p>
+
+## <a name="dictim.template/test">`test`</a><a name="dictim.template/test"></a>
+``` clojure
+
+(test tests)
+```
+
+Checks that that *elem* conforms to the tests.
+   Usage: (binding [*elem* <your-test-elem>] (test <the-test>))
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L221-L227">Source</a></sub></p>
 
 ## <a name="dictim.template/valid-test?">`valid-test?`</a><a name="dictim.template/valid-test?"></a>
 ``` clojure
@@ -337,4 +348,4 @@ Returns true if a data-form test is valid. A test may be simple, i.e. in the for
 
 Similar to clojure.walk/walk but refined for dictim. Only walks into
    children of elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L255-L264">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L256-L265">Source</a></sub></p>
