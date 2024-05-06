@@ -60,7 +60,7 @@ nil
 The `fmt` fuunction is invoked by default on d2 compiled from dicitm.
 
 
-## Template related Utils
+## Template related utilities
 
 The `dictim.template` namespace exposes some additional useful functions asides from its core functions `add-styles` and `remove-styles` (which are covered on the Template wiki page.
 
