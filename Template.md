@@ -74,8 +74,22 @@ for example
 
 would form a regex from `"Se.+"` ('Se' followed by one or more characters of type) and attempt to match the label of each element in the dictim diagram spec as it is walked by `add-styles`.
 
+For working with data format tests, a couple of utility functions are exposed by the `dictim.template` namespace: `valid-test?` and `test`
 
-Here's an example of styling a diagram spec.
+
+Usage:
+
+````clojure
+user> (require '[dictim.template :as tmp])
+nil
+user> (tmp/valid-test? ["=" "key" "apples"])
+true
+user> (tmp/test ["=" "key" "apples"] ["apples" "Fresh juicy apples" {:style.fill "green"}])
+true
+````
+
+
+Putting it all together, here's an example of styling a diagram spec.
 
 ````clojure
 user> (require '[dictim.template :as tmp])
