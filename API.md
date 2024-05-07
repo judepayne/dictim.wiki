@@ -16,19 +16,17 @@
     -  [`from-json`](#dictim.json/from-json) - Desrializes the json to dictim.
     -  [`to-json`](#dictim.json/to-json) - Serializes the dictim to json.
 -  [`dictim.template`](#dictim.template)  - Namespace for handling dictim templates.
-    -  [`*elem*`](#dictim.template/*elem*) - Implementation detail exposed for testing purposes only!.
     -  [`add-styles`](#dictim.template/add-styles) - Walks the supplied dictim edn and decorates with attrs and top level directives.
-    -  [`attrs`](#dictim.template/attrs) - Returns the attrs of a dictim element.
     -  [`children`](#dictim.template/children) - Returns the children elements of a dictim element.
-    -  [`element-type`](#dictim.template/element-type) - Returns the dictim element type as a string.
+    -  [`element-type`](#dictim.template/element-type) - Returns the string type of a dictim element.
     -  [`key`](#dictim.template/key) - Returns the key of a dictim element.
-    -  [`keys`](#dictim.template/keys) - returns the keys of a dictim element.
+    -  [`keys`](#dictim.template/keys) - Returns the keys of a dictim connection/ connection reference.
     -  [`label`](#dictim.template/label) - Returns the label of a dictim element.
     -  [`postwalk-dictim`](#dictim.template/postwalk-dictim) - Similar to clojure.walk/postwalk but for dictim.
     -  [`prewalk-dictim`](#dictim.template/prewalk-dictim) - Similar to clojure.walk/prewalk but for dictim.
     -  [`remove-styles`](#dictim.template/remove-styles) - removes all maps from the nested form.
-    -  [`test`](#dictim.template/test) - Checks that that *elem* conforms to the tests.
-    -  [`valid-test?`](#dictim.template/valid-test?) - Returns true if a data-form test is valid.
+    -  [`test`](#dictim.template/test) - Runs the data test against the supplied element.
+    -  [`valid-test?`](#dictim.template/valid-test?) - Logical true if the data test supplied is valid.
     -  [`walk-dictim`](#dictim.template/walk-dictim) - Similar to clojure.walk/walk but refined for dictim.
 
 -----
@@ -198,14 +196,6 @@ Namespace for handling dictim templates
 
 
 
-## <a name="dictim.template/*elem*">`*elem*`</a><a name="dictim.template/*elem*"></a>
-
-
-
-
-Implementation detail exposed for testing purposes only!
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L113-L115">Source</a></sub></p>
-
 ## <a name="dictim.template/add-styles">`add-styles`</a><a name="dictim.template/add-styles"></a>
 ``` clojure
 
@@ -219,9 +209,9 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
        to the elem (or nil).
      - a sequence of test and attribute pairs to be applied if the test succeeds.
        A comparison test has the form [<comparator> <accessor> <value>] where:
-       - <comparator> is a string, one of the [`comparators`](#dictim.template/comparators) var's keys in
+       - <comparator> is a string, one of the `comparators` var's keys in
          this namespace.
-       - <accessor> is a string, one of the [`accessors`](#dictim.template/accessors) var's keys in this
+       - <accessor> is a string, one of the `accessors` var's keys in this
          namespace. Accessors allow you to access values of a dictim element,
          for example its [`key`](#dictim.template/key) or [`label`](#dictim.template/label).
        - <value> is the value to be tested against.
@@ -235,16 +225,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
        Attributes are supplied using standard dictim, e.g. `{:style.fill "red"}`
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L286-L330">Source</a></sub></p>
-
-## <a name="dictim.template/attrs">`attrs`</a><a name="dictim.template/attrs"></a>
-``` clojure
-
-(attrs elem)
-```
-
-Returns the attrs of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L40-L42">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L62-L106">Source</a></sub></p>
 
 ## <a name="dictim.template/children">`children`</a><a name="dictim.template/children"></a>
 
@@ -252,17 +233,15 @@ Returns the attrs of a dictim element
 
 
 Returns the children elements of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L46-L46">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L15-L15">Source</a></sub></p>
 
 ## <a name="dictim.template/element-type">`element-type`</a><a name="dictim.template/element-type"></a>
-``` clojure
 
-(element-type elem)
-```
 
-Returns the dictim element type as a string. Either:
-   shape, conn, conn-ref, ctr, attrs, quikshape, cmt, empty-lines, list, elements or nil
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L69-L73">Source</a></sub></p>
+
+
+Returns the string type of a dictim element
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L16-L16">Source</a></sub></p>
 
 ## <a name="dictim.template/key">`key`</a><a name="dictim.template/key"></a>
 
@@ -270,15 +249,15 @@ Returns the dictim element type as a string. Either:
 
 
 Returns the key of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L19-L19">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L12-L12">Source</a></sub></p>
 
 ## <a name="dictim.template/keys">`keys`</a><a name="dictim.template/keys"></a>
 
 
 
 
-returns the keys of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L56-L56">Source</a></sub></p>
+Returns the keys of a dictim connection/ connection reference
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L13-L13">Source</a></sub></p>
 
 ## <a name="dictim.template/label">`label`</a><a name="dictim.template/label"></a>
 
@@ -286,7 +265,7 @@ returns the keys of a dictim element
 
 
 Returns the label of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L28-L28">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L14-L14">Source</a></sub></p>
 
 ## <a name="dictim.template/postwalk-dictim">`postwalk-dictim`</a><a name="dictim.template/postwalk-dictim"></a>
 ``` clojure
@@ -295,7 +274,7 @@ Returns the label of a dictim element
 ```
 
 Similar to clojure.walk/postwalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L268-L271">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L44-L47">Source</a></sub></p>
 
 ## <a name="dictim.template/prewalk-dictim">`prewalk-dictim`</a><a name="dictim.template/prewalk-dictim"></a>
 ``` clojure
@@ -304,7 +283,7 @@ Similar to clojure.walk/postwalk but for dictim.
 ```
 
 Similar to clojure.walk/prewalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L274-L277">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L50-L53">Source</a></sub></p>
 
 ## <a name="dictim.template/remove-styles">`remove-styles`</a><a name="dictim.template/remove-styles"></a>
 ``` clojure
@@ -315,30 +294,25 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L333-L351">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L109-L127">Source</a></sub></p>
 
 ## <a name="dictim.template/test">`test`</a><a name="dictim.template/test"></a>
 ``` clojure
 
-(test tests)
+(test test element)
 ```
 
-Checks that that *elem* conforms to the tests.
-   Usage: (binding [*elem* <your-test-elem>] (test <the-test>))
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L221-L227">Source</a></sub></p>
+Runs the data test against the supplied element.
+  e.g. (test ["=" "key" :app01] [:app01 "Solar Sky"]) => true
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L20-L25">Source</a></sub></p>
 
 ## <a name="dictim.template/valid-test?">`valid-test?`</a><a name="dictim.template/valid-test?"></a>
-``` clojure
 
-(valid-test? t)
-```
 
-Returns true if a data-form test is valid. A test may be simple, i.e. in the form
-   [<comparator> <accessor> <value>] e.g. ["=" "key" "Steve"]
-   or use the "and" "or" keywords to arbitrarily nest simple tests. e.g.
-   ["and" ["=" "element-type" "shape"]
-             ["or" ["=" "key" "app14181"] ["=" "key" "app14027"]]]
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L155-L162">Source</a></sub></p>
+
+
+Logical true if the data test supplied is valid
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L18-L18">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
@@ -348,4 +322,4 @@ Returns true if a data-form test is valid. A test may be simple, i.e. in the for
 
 Similar to clojure.walk/walk but refined for dictim. Only walks into
    children of elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L256-L265">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L32-L41">Source</a></sub></p>
