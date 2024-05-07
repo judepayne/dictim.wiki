@@ -69,7 +69,7 @@ Here's the help of the dictim tool
       
   -w, --watch   Watches an edn/ json dictim syntax file and serves the resultant diagram in your default browser.
                 (watch requires d2 to be installed and available on your path)
-                watch has three sub option d2 settings, layout, theme and d (debug):
+                watch has three sub option d2 settings, layout, theme, d (debug) and scale:
   -l, --layout  d2 layout engine name; dagre/ elk/ tala
   -t, --theme   d2 theme id. See https://d2lang.com/tour/themes
       --d       debug for Watch: Shows interim d2 in the browser.
@@ -182,4 +182,6 @@ When `watch` is running, you'll see a mix of messages from the d2 executable and
 If the syntax of the dictim in the file is incorrect, you'll see an error message in the browser window.
 
 
-Three subcommands are available with `watch`; `--layout`/`-l`, `--theme`/`-t` and `--scale`/`-s` which are passed into the d2 executable. These set d2's layout engine, (coloring) theme and scaling factor of the svg displayed in the browser.
+Four subcommands are available with `watch`; `--layout`/`-l`, `--theme`/`-t`, `-d` (debug) and `--scale`/`-s` which are passed into the d2 executable. These set d2's layout engine, (coloring) theme and scaling factor of the svg displayed in the browser.
+
+In this repo's `examples/` folder are some example edn and json diagram spec files that you can use in `watch` to get started.
