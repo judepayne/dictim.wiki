@@ -69,9 +69,10 @@ Here's the help of the dictim tool
       
   -w, --watch   Watches an edn/ json dictim syntax file and serves the resultant diagram in your default browser.
                 (watch requires d2 to be installed and available on your path)
-                watch has two sub option d2 settings, layout and theme:
+                watch has three sub option d2 settings, layout, theme and d (debug):
   -l, --layout  d2 layout engine name; dagre/ elk/ tala
   -t, --theme   d2 theme id. See https://d2lang.com/tour/themes
+      --d       debug for Watch: Shows interim d2 in the browser.
   -s, --scale   determines the svg scaling factor used by d2. default is 1.2
   
   -v, --version Returns the version of dictm
