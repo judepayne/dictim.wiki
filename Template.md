@@ -1,17 +1,17 @@
 
-## Templates
+## Templates and Tests
 
 Templates are a way to separately handle the structual part of a dictim diagram spec (e.g. the shapes, containers and connections) from the attributes that control how it is styled.
 
-The `dictim.template` namespace has two core functions.
+Tests are a building block of template; the way to control which elements in a dictim diagram spec have styling attributes added to them.
 
 ### Adding a styling template to a dictim diagram spec
 
-`add-styles` is a function that takes a piece of dictim, a template and directives and merges them together into the final dictim, ready for conversion into d2 (or dot).
+`add-styles` in `dictim.template` is a function that takes a piece of dictim, a template and directives and merges them together into the final dictim, ready for conversion into d2 (or dot).
 
-A template is in essence a function that selectively adds attrs to the elements in the dictim according to conditions that you define.
+A template is in essence a function that selectively adds attrs to the elements in the dictim according to tests that you define.
 
-To build these conditions, `dictim.template` exposes several 'accessor' functions for extracting values from each element. These are:
+To build these tests, `dictim.tests` exposes several 'accessor' functions for extracting values from each element. These are:
 
   - `key` returns the key of the element for shapes and containers
   - `keys` returns a sequence of keys for connections
@@ -23,21 +23,20 @@ To build these conditions, `dictim.template` exposes several 'accessor' function
 Using these accessor functions you can supply a template as a function that takes an element and returns new attrs to be added to that element. For instance, your template function might look like:
 
 ````clojure
-(require '[dictim.template :as tp])
+(require '[dictim.tests :as t])
 
 (def my-template
   (fn [elem]
     (cond
-       (= (tp/key elem) "shape_P112")   {:style.fill "red"}
-       (= (tp/element-type elem) "ctr") {:style.fill "blue"})))
+       (= (t/key elem) "shape_P112")   {:style.fill "red"}
+       (= (t/element-type elem) "ctr") {:style.fill "blue"})))
 ````
 
-Always put the more specific conditions first.
+Always put the more specific tests first.
 
 Directives are top level attrs that should be added to the sequence of dictim elements, for example `vars`, `classes`, `direction` etc and are expressed as a single map.
 
-
-When a tempplate and (optionally) directives are supplied to `add-styles` along with a diagram spec, the template function is used to 'decoarate' the dictim and directives are added in at the end.
+When a tempplate and (optionally) directives are supplied to `add-styles` along with a diagram spec, the template function is used to decoarate the dictim and directives are added at the front of the spec.
 
 A template does not need to be supplied as a function. For over the wire scenarios, a simple data format can be used to express the test to be applied to each element. For example the above template can be rewritten as:
 
@@ -55,7 +54,7 @@ Tests can use "and" and "or" operators and be arbitrarily nested. For instance:
 ["and" ["=" "label" "application"] ["or" ["=" "key" "p_110"] ["=" "key" "p_113"]]]
 ````
 
-is a valid condition.
+is a valid test.
 
 
 Available comparators are: `"="` `"!="` and `"matches"`
@@ -74,22 +73,22 @@ for example
 
 would form a regex from `"Se.+"` ('Se' followed by one or more characters of type) and attempt to match the label of each element in the dictim diagram spec as it is walked by `add-styles`.
 
-For working with data format tests, a couple of utility functions are exposed by the `dictim.template` namespace: `valid-test?` and `test`
+For working with data format tests, a couple of utility functions are exposed by the `dictim.tests` namespace: `valid-test?` and `test-elem`
 
 
 Usage:
 
 ````clojure
-user> (require '[dictim.template :as tmp])
+user> (require '[dictim.tests :as t])
 nil
-user> (tmp/valid-test? ["=" "key" "apples"])
+user> (t/valid-test? ["=" "key" "apples"])
 true
-user> (tmp/test ["=" "key" "apples"] ["apples" "Fresh juicy apples" {:style.fill "green"}])
+user> (t/test-elem ["=" "key" "apples"] ["apples" "Fresh juicy apples" {:style.fill "green"}])
 true
 ````
 
-
 Putting it all together, here's an example of styling a diagram spec.
+
 
 ````clojure
 user> (require '[dictim.template :as tmp])
