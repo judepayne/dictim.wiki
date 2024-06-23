@@ -12,6 +12,7 @@
     -  [`flat`](#dictim.flat/flat) - Flattens dictim elements into flat-dictim format.
 -  [`dictim.format`](#dictim.format)  - Namespace for formatting d2 output of dictim.
     -  [`fmt`](#dictim.format/fmt) - Formats a d2 string.
+    -  [`fmt-json`](#dictim.format/fmt-json) - Formats a json string.
 -  [`dictim.json`](#dictim.json)  - Namespace for converting dictim to/ from json.
     -  [`from-json`](#dictim.json/from-json) - Desrializes the json to dictim.
     -  [`to-json`](#dictim.json/to-json) - Serializes the dictim to json.
@@ -165,6 +166,15 @@ Namespace for formatting d2 output of dictim.
 Formats a d2 string. :tab is the width of one indentation step.
 <p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L45-L66">Source</a></sub></p>
 
+## <a name="dictim.format/fmt-json">`fmt-json`</a><a name="dictim.format/fmt-json"></a>
+``` clojure
+
+(fmt-json jss & {:keys [tab], :or {tab 2}})
+```
+
+Formats a json string. :tab is the width of one indentation step.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L69-L86">Source</a></sub></p>
+
 -----
 # <a name="dictim.json">dictim.json</a>
 
@@ -181,7 +191,7 @@ Namespace for converting dictim to/ from json.
 ```
 
 Desrializes the json to dictim
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/json.cljc#L20-L27">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/json.cljc#L24-L31">Source</a></sub></p>
 
 ## <a name="dictim.json/to-json">`to-json`</a><a name="dictim.json/to-json"></a>
 ``` clojure
@@ -190,7 +200,7 @@ Desrializes the json to dictim
 ```
 
 Serializes the dictim to json.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/json.cljc#L9-L12">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/json.cljc#L11-L16">Source</a></sub></p>
 
 -----
 # <a name="dictim.template">dictim.template</a>
@@ -230,7 +240,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
        Attributes are supplied using standard dictim, e.g. `{:style.fill "red"}`
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L74-L118">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L45-L89">Source</a></sub></p>
 
 ## <a name="dictim.template/postwalk-dictim">`postwalk-dictim`</a><a name="dictim.template/postwalk-dictim"></a>
 ``` clojure
@@ -239,7 +249,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
 ```
 
 Similar to clojure.walk/postwalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L56-L59">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L27-L30">Source</a></sub></p>
 
 ## <a name="dictim.template/prewalk-dictim">`prewalk-dictim`</a><a name="dictim.template/prewalk-dictim"></a>
 ``` clojure
@@ -248,7 +258,7 @@ Similar to clojure.walk/postwalk but for dictim.
 ```
 
 Similar to clojure.walk/prewalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L62-L65">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L33-L36">Source</a></sub></p>
 
 ## <a name="dictim.template/remove-styles">`remove-styles`</a><a name="dictim.template/remove-styles"></a>
 ``` clojure
@@ -259,7 +269,7 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L121-L139">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L92-L110">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
@@ -269,7 +279,7 @@ removes all maps from the nested form. i.e. attrs and directives.
 
 Similar to clojure.walk/walk but refined for dictim. Only walks into
    children of elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L44-L53">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L15-L24">Source</a></sub></p>
 
 -----
 # <a name="dictim.tests">dictim.tests</a>
@@ -363,7 +373,9 @@ Checks that that elem conforms to the tests.
 
 When passed a sequence of <test> <value> pairs, returns a 1-arity function
    that evaluates each test against the argument passed to the function and
-   returns the value associated with the first true test. Either `:else` or `
+   returns the value associated with the first true test. Either `:else` or `"else"`
+   can be used in the second last position to create a catch all clause in the
+   function returned.
 <p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L297-L306">Source</a></sub></p>
 
 ## <a name="dictim.tests/valid-test?">`valid-test?`</a><a name="dictim.tests/valid-test?"></a>
