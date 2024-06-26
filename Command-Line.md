@@ -153,7 +153,7 @@ $ dictim -c < my_diagram_definition.edn
 ...
 ````
 
-Compile can be given a dictim template file to merge into the dictim before it is compiled via the `--template`\`-t` flag.
+Compile can be given a dictim template file to merge into the dictim before it is compiled via the `--template`\ `-t` flag.
 Here is an example template file called `'tmp.edn'`
 
 ````clojure
@@ -194,7 +194,7 @@ A template file may be in either `edn` or `json` format (the format is auto-dete
 
 ##### Compile with watch
 
-Compile can also be used with `--watch`\`-w` to watch a file and continuously compile it to an output file specified by the `--output`\`-o` flag. e.g.
+Compile can also be used with `--watch`\ `-w` to watch a file and continuously compile it to an output file specified by the `--output`\ `-o` flag. e.g.
 
 ````bash
 dictim -c -w sample.edn -o out.d2
@@ -240,7 +240,7 @@ $ dictim -j -b --parse < the_d2.d2
 
 ##### Parse with watch
 
-Like compile, parse can also be used with `--watch`\`-w` to watch a file and continuously compile it to an output file specified by the `--output`\`-o` flag. e.g.
+Like compile, parse can also be used with `--watch`\ `-w` to watch a file and continuously compile it to an output file specified by the `--output`\ `-o` flag. e.g.
 
 ````bash
 dictim -prj -w out.d2 -o out.json
@@ -286,7 +286,7 @@ success: successfully compiled - to - in 83.788834ms      ;; msg from d2
 ...
 ````
 
-`--watch`\`-w` can be used by the `--template`\`-t` flag to apply a dictim template file.
+`--watch`\ `-w` can be used by the `--template`\ `-t` flag to apply a dictim template file.
 
 When `watch` is running, you'll see a mix of messages from the d2 executable and a `broadcasting update` message from the dictim command line tool when the file is changed.
 
