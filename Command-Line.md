@@ -197,7 +197,7 @@ A template file may be in either `edn` or `json` format (the format is auto-dete
 Compile can also be used with `--watch`\`-w` to watch a file and continuously compile it to an output file specified by the `--output`\`-o` flag. e.g.
 
 ````bash
-dictim -w sample.edn -o out.d2
+dictim -c -w sample.edn -o out.d2
 ````
 
 Where `sample.d2` contains the dictim that you want to compile to d2.
@@ -240,7 +240,11 @@ $ dictim -j -b --parse < the_d2.d2
 
 ##### Parse with watch
 
-Like compile, parse can also be used with `--watch`\`-w` to watch a file and continuously compile it to an output file specified by the `--output`\`-o` flag.
+Like compile, parse can also be used with `--watch`\`-w` to watch a file and continuously compile it to an output file specified by the `--output`\`-o` flag. e.g.
+
+````bash
+dictim -prj -w out.d2 -o out.json
+````
 
 #### Apply-template
 
