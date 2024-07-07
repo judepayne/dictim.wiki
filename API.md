@@ -14,6 +14,8 @@
 -  [`dictim.format`](#dictim.format)  - Namespace for formatting d2 output of dictim.
     -  [`fmt`](#dictim.format/fmt) - Formats a d2 string.
     -  [`fmt-json`](#dictim.format/fmt-json) - Formats a json string.
+-  [`dictim.graphspec`](#dictim.graphspec) 
+    -  [`graph-spec->dictim`](#dictim.graphspec/graph-spec->dictim) - A higher level data api for producing dictim which models the data as a graph.
 -  [`dictim.json`](#dictim.json)  - Namespace for converting dictim to/ from json.
     -  [`from-json`](#dictim.json/from-json) - Desrializes the json to dictim.
     -  [`to-json`](#dictim.json/to-json) - Serializes the dictim to json.
@@ -184,6 +186,65 @@ Formats a d2 string. :tab is the width of one indentation step.
 
 Formats a json string. :tab is the width of one indentation step.
 <p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L77-L94">Source</a></sub></p>
+
+-----
+# <a name="dictim.graphspec">dictim.graphspec</a>
+
+
+
+
+
+
+## <a name="dictim.graphspec/graph-spec->dictim">`graph-spec->dictim`</a><a name="dictim.graphspec/graph-spec->dictim"></a>
+``` clojure
+
+(graph-spec->dictim spec & {:keys [validate?], :or {validate? true}})
+```
+
+A higher level data api for producing dictim which models the data as a graph.
+   Takes a graph spec and produces dictim.
+   A graph-spec is a map which must have keys:
+     :nodes  a sequence of nodes (each of which is an arbitrary (nested) map).
+     :edges  a sequence of edges ( ditto ).
+     :node->key  the key used to extract a unique value (the id) from each node.
+   and optionally can have keys:
+     :node-template  see below.
+     :edge-template  ditto
+     :container->attrs a map of the container (name) to a map of (e.g. d2) attributes *or*
+     :container-template see below *and*
+     :container->data a map of the container (name) to a map of data representing it.
+     :node->container a key applied to each node to determine which container it is in
+     :container->parent a map with containers mapped to their parent containers.
+
+   This function makes no assumptions about whether the of the diagram spec are strings
+   or keywords (both work). Similarly keywords and strings both work in specifying the
+   nodes and edges data. The only assumption is that the spec is internally consistent.
+   e.g. if a node is a map of keywords, then node-template, node->container, etc will
+   also  be specified using keywords.
+
+   node-template, edge-template are each sequences of
+   test to a map of attrs e.g. style.fill blue in the below example...
+   ````
+   :node-template [["=" "dept" "Equities"] {"label" ["This dept is %s" "dept"], "style.fill" "blue"}
+                    "else" {"label" ["%s" "dept"]}]
+   ````
+   The test and other instructions are the same as dictim.template.
+   For any values in the returned map that require dyanmic values to be interpolated into
+   the string from the element meeting the test, e..g. `label` in the example above, use a 
+   vector with the string to be interpolated into in the first position followed by keys
+   whose values should be looked up from the element and merged into the string. If the
+   element is represented by a nested map, instead of a single key, use a vector of keys.
+
+   Interpolation is done by java.util.Formatter.
+
+   Note that `"label"`/ `:label` is a special key name, used to set the element's
+   label in the final dictim. The value of label can be an interpolation instruction (e.g. a vector)
+   as described above.
+
+   All nodes, edges and containers (specified by :container->data) are arbitrary (nested) maps.
+   The key names: 'key' 'label' 'attrs' 'children' 'keys' & 'element-type' must be avoided
+   as they are reserved for dictim elements.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L154-L237">Source</a></sub></p>
 
 -----
 # <a name="dictim.json">dictim.json</a>
