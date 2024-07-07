@@ -1,6 +1,7 @@
 # Table of contents
 -  [`dictim.d2.compile`](#dictim.d2.compile)  - Namespace for compiling dictim to d2.
     -  [`d2`](#dictim.d2.compile/d2) - Converts dictim elements to a formatted d2 string.
+    -  [`opts`](#dictim.d2.compile/opts)
 -  [`dictim.d2.parse`](#dictim.d2.parse)  - Namespace for parsing d2 and returning dictim format.
     -  [`dictim`](#dictim.d2.parse/dictim) - Converts a d2 string to its dictim representation.
     -  [`num-parses`](#dictim.d2.parse/num-parses) - Implementation detail: exposed for testing purposes only.
@@ -17,10 +18,12 @@
     -  [`from-json`](#dictim.json/from-json) - Desrializes the json to dictim.
     -  [`to-json`](#dictim.json/to-json) - Serializes the dictim to json.
 -  [`dictim.template`](#dictim.template)  - Namespace for handling dictim templates.
-    -  [`add-styles`](#dictim.template/add-styles) - Walks the supplied dictim edn and decorates with attrs and top level directives.
+    -  [`apply-template`](#dictim.template/apply-template) - Walks the supplied dictim edn and decorates with attrs and top level directives.
+    -  [`apply-templates`](#dictim.template/apply-templates) - Merges multiple templates into the supplied dictim, with merge? true.
+    -  [`deep-merge`](#dictim.template/deep-merge)
     -  [`postwalk-dictim`](#dictim.template/postwalk-dictim) - Similar to clojure.walk/postwalk but for dictim.
     -  [`prewalk-dictim`](#dictim.template/prewalk-dictim) - Similar to clojure.walk/prewalk but for dictim.
-    -  [`remove-styles`](#dictim.template/remove-styles) - removes all maps from the nested form.
+    -  [`remove-attrs`](#dictim.template/remove-attrs) - removes all maps from the nested form.
     -  [`walk-dictim`](#dictim.template/walk-dictim) - Similar to clojure.walk/walk but refined for dictim.
 -  [`dictim.tests`](#dictim.tests) 
     -  [`attrs`](#dictim.tests/attrs) - Returns the attrs of a dictim element.
@@ -33,6 +36,7 @@
     -  [`set-label!`](#dictim.tests/set-label!) - Sets the attrs of a dictim element.
     -  [`test-elem`](#dictim.tests/test-elem) - Checks that that elem conforms to the tests.
     -  [`test-fn`](#dictim.tests/test-fn) - When passed a sequence of <test> <value> pairs, returns a 1-arity function that evaluates each test against the argument passed to the function and returns the value associated with the first true test.
+    -  [`test-fn-merge`](#dictim.tests/test-fn-merge) - When passed a sequence of <test> <value> pairs, returns a 1-arity function that evaluates each test against the argument passed to the function and returns the value associated by merging the values of all true test.
     -  [`valid-test?`](#dictim.tests/valid-test?) - Returns true if a data-form test is valid.
 
 -----
@@ -52,7 +56,13 @@ Namespace for compiling dictim to d2
 
 Converts dictim elements to a formatted d2 string.
    Validates each element, throws an error if invalid.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L166-L175">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L199-L208">Source</a></sub></p>
+
+## <a name="dictim.d2.compile/opts">`opts`</a><a name="dictim.d2.compile/opts"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L23-L23">Source</a></sub></p>
 
 -----
 # <a name="dictim.d2.parse">dictim.d2.parse</a>
@@ -164,7 +174,7 @@ Namespace for formatting d2 output of dictim.
 ```
 
 Formats a d2 string. :tab is the width of one indentation step.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L45-L66">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L49-L74">Source</a></sub></p>
 
 ## <a name="dictim.format/fmt-json">`fmt-json`</a><a name="dictim.format/fmt-json"></a>
 ``` clojure
@@ -173,7 +183,7 @@ Formats a d2 string. :tab is the width of one indentation step.
 ```
 
 Formats a json string. :tab is the width of one indentation step.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L69-L86">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/format.cljc#L77-L94">Source</a></sub></p>
 
 -----
 # <a name="dictim.json">dictim.json</a>
@@ -211,23 +221,24 @@ Namespace for handling dictim templates
 
 
 
-## <a name="dictim.template/add-styles">`add-styles`</a><a name="dictim.template/add-styles"></a>
+## <a name="dictim.template/apply-template">`apply-template`</a><a name="dictim.template/apply-template"></a>
 ``` clojure
 
-(add-styles dict template)
-(add-styles dict template directives)
+(apply-template dict tmp)
+(apply-template dict {:keys [template directives]} merge?)
 ```
 
 Walks the supplied dictim edn and decorates with attrs and top level directives.
-   template can be either:
+   A template is map with the key `:template` and optionally `:directives`
+   The value under the `:template` key can be either:
      - a function that takes an elem and returns the attrs to be added
        to the elem (or nil).
-     - a sequence of test and attribute pairs to be applied if the test succeeds.
-       A comparison test has the form [<comparator> <accessor> <value>] where:
-       - <comparator> is a string, one of the `comparators` var's keys in
-         this namespace.
-       - <accessor> is a string, one of the `accessors` var's keys in this
-         namespace. Accessors allow you to access values of a dictim element,
+     - a sequence of test and attribute maps  pairs to be applied if the test succeeds.
+     A comparison test has the form [<comparator> <accessor> <value>] where:
+       - <comparator> is a string, one of 'matches' '=' '!=' 'contains' 'doesnt-contain'
+         '>' '<' '<=' or '>='
+       - <accessor> is a string, one of 'key' 'label' 'attrs' 'keys' 'children'
+         or 'element-type'. Accessors allow you to access values of a dictim element,
          for example its `key` or `label`.
        - <value> is the value to be tested against.
          Example simple test: `["=" "key" "node123"]`
@@ -238,9 +249,28 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
          Example nested test:
          `["and" ["=" "type" "ctr"] ["=" "key" "node123"]]`
        Attributes are supplied using standard dictim, e.g. `{:style.fill "red"}`
+   merge? determines whether the new attributes are merged over the original or (if false)
+   overwrite any original attributes in the dictim.
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
-   If there are directives in the original dict, the new directives will be merge over them.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L45-L89">Source</a></sub></p>
+   If there are directives in the original dict, the new directives will be merge over them
+   if merge? is true, otherwise they will be overwritten.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L59-L117">Source</a></sub></p>
+
+## <a name="dictim.template/apply-templates">`apply-templates`</a><a name="dictim.template/apply-templates"></a>
+``` clojure
+
+(apply-templates dict & templates)
+```
+
+Merges multiple templates into the supplied dictim, with merge? true.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L120-L127">Source</a></sub></p>
+
+## <a name="dictim.template/deep-merge">`deep-merge`</a><a name="dictim.template/deep-merge"></a>
+``` clojure
+
+(deep-merge v & vs)
+```
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L39-L46">Source</a></sub></p>
 
 ## <a name="dictim.template/postwalk-dictim">`postwalk-dictim`</a><a name="dictim.template/postwalk-dictim"></a>
 ``` clojure
@@ -260,16 +290,16 @@ Similar to clojure.walk/postwalk but for dictim.
 Similar to clojure.walk/prewalk but for dictim.
 <p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L33-L36">Source</a></sub></p>
 
-## <a name="dictim.template/remove-styles">`remove-styles`</a><a name="dictim.template/remove-styles"></a>
+## <a name="dictim.template/remove-attrs">`remove-attrs`</a><a name="dictim.template/remove-attrs"></a>
 ``` clojure
 
-(remove-styles dict & {:keys [retain-vars?], :or {retain-vars? false}})
+(remove-attrs dict & {:keys [retain-vars?], :or {retain-vars? false}})
 ```
 
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L92-L110">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L130-L148">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
@@ -363,7 +393,7 @@ Sets the attrs of a dictim element
 ```
 
 Checks that that elem conforms to the tests.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L280-L284">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L284-L288">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn">`test-fn`</a><a name="dictim.tests/test-fn"></a>
 ``` clojure
@@ -376,7 +406,20 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated with the first true test. Either `:else` or `"else"`
    can be used in the second last position to create a catch all clause in the
    function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L297-L306">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L316-L325">Source</a></sub></p>
+
+## <a name="dictim.tests/test-fn-merge">`test-fn-merge`</a><a name="dictim.tests/test-fn-merge"></a>
+``` clojure
+
+(test-fn-merge tests)
+```
+
+When passed a sequence of <test> <value> pairs, returns a 1-arity function
+   that evaluates each test against the argument passed to the function and
+   returns the value associated by merging the values of all true test.
+   Either `:else` or `"else"` can be used in the second last position to
+   create a catch all clause in the function returned.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L328-L337">Source</a></sub></p>
 
 ## <a name="dictim.tests/valid-test?">`valid-test?`</a><a name="dictim.tests/valid-test?"></a>
 ``` clojure
