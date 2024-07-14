@@ -57,7 +57,9 @@ Tests can use "and" and "or" operators and be arbitrarily nested. For instance:
 is a valid test.
 
 
-Available comparators are: `"="` `"!="` and `"matches"`
+Available comparators are: `"="` `"!="` `">"` `"<"` `">="` `"<="` `"contains"` `"doesnt-contain"` and `"matches"`
+
+`">"` `"<"` `">="` `"<="` are for comparing numeric values, and `"contains"` `"doesnt-contain"` checking membership of a collection (e.g. a Clojure vector or a json array).
 
 A `"matches"` test takes the form:
 
