@@ -322,6 +322,8 @@ In the above example `>` is a special character (as is `<`, both very common in 
 dictim -c "([\"john\" \"Manager\"] [\"pauli\" \"Developer\"] [\"john\" \"-^>\" \"pauli\"])"
 ````
 
+works!
+
 The saver here is that for serious command line usage, the dictim content would probably be placed in a file in which case it does not need any escaping. e.g.
 
 ````
@@ -334,6 +336,6 @@ where the file my_dict.edn contains
 (["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "test"])
 ````
 
-#####
+##### Finally
 
 In this repo's `examples/` folder are some example edn and json diagram spec files that you can use in `watch` to get started.
