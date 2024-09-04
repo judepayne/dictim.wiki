@@ -296,6 +296,44 @@ If the syntax of the dictim in the file is incorrect, you'll see an error messag
 
 Four subcommands are available with `watch`; `--layout`/`-l`, `--theme`/`-th`, `-d` (debug) and `--scale`/`-s` which are passed into the d2 executable. These set d2's layout engine, (coloring) theme and scaling factor of the svg displayed in the browser.
 
+#### A Note on Windows Command line usage
+
+Although most of the example commands above work just fine on Windows, the exception area is strings which have to be quoted and escaped differently in the Windows command prompt.
+
+1. Windows Command Prompt doesn't accept single quotes, so:
+
+````
+dictim -c '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "test"])'
+````
+
+on mac, linux needs to become:
+
+````
+dictim -c "([\"john\" \"Manager\"] [\"pauli\" \"Developer\"] [\"john\" \"->\" \"pauli\"])"
+````
+
+however..
+
+2. Windows Command Prompt has special characters that need to be escaped, even when in strings.
+
+In the above example `>` is a special character (as is `<`, both very common in dictim) and needs to be escapaed with a caret `^` character.
+
+````
+dictim -c "([\"john\" \"Manager\"] [\"pauli\" \"Developer\"] [\"john\" \"-^>\" \"pauli\"])"
+````
+
+The saver here is that for serious command line usage, the dictim content would probably be placed in a file in which case it does not need any escaping. e.g.
+
+````
+dictim -c < my_dict.edn
+````
+
+where the file my_dict.edn contains
+
+````
+(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "test"])
+````
+
 #####
 
 In this repo's `examples/` folder are some example edn and json diagram spec files that you can use in `watch` to get started.

@@ -215,6 +215,11 @@ A higher level data api for producing dictim which models the data as a graph.
      :container->data a map of the container (name) to a map of data representing it.
      :node->container a key applied to each node to determine which container it is in
      :container->parent a map with containers mapped to their parent containers.
+     :directives a map of dictim directives to be added to the dictim
+     :template a default dictim template to be applied to the dictim (i.e. after
+       node-template, edge-template & container-template have been applied *during*
+       the formation of the dictim). attributes set by those templates are not
+       overridden by the application of :template
 
    This function makes no assumptions about whether the of the diagram spec are strings
    or keywords (both work). Similarly keywords and strings both work in specifying the
@@ -244,7 +249,7 @@ A higher level data api for producing dictim which models the data as a graph.
    All nodes, edges and containers (specified by :container->data) are arbitrary (nested) maps.
    The key names: 'key' 'label' 'attrs' 'children' 'keys' & 'element-type' must be avoided
    as they are reserved for dictim elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L154-L237">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L156-L247">Source</a></sub></p>
 
 -----
 # <a name="dictim.json">dictim.json</a>
@@ -285,12 +290,15 @@ Namespace for handling dictim templates
 ## <a name="dictim.template/apply-template">`apply-template`</a><a name="dictim.template/apply-template"></a>
 ``` clojure
 
-(apply-template dict tmp)
-(apply-template dict {:keys [template directives]} merge?)
+(apply-template
+ dict
+ {:keys [template directives merge? new-priority? all-matching-clauses?],
+  :or {merge? false, new-priority? true, all-matching-clauses? false}})
 ```
 
 Walks the supplied dictim edn and decorates with attrs and top level directives.
-   A template is map with the key `:template` and optionally `:directives`
+   A template is map with the key `:template` and optionally `:directives`, `:merge?`, 
+   `:new-priority?` and `:all-matching-clauses`
    The value under the `:template` key can be either:
      - a function that takes an elem and returns the attrs to be added
        to the elem (or nil).
@@ -310,12 +318,13 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
          Example nested test:
          `["and" ["=" "type" "ctr"] ["=" "key" "node123"]]`
        Attributes are supplied using standard dictim, e.g. `{:style.fill "red"}`
-   merge? determines whether the new attributes are merged over the original or (if false)
-   overwrite any original attributes in the dictim.
+   `:merge?` If false, new attributes overwrite the original.
+    If true, then if `:new-priority?` is true, new attributes have priority over
+    old when merged, otherwise old attributes have priority in the merge. 
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them
    if merge? is true, otherwise they will be overwritten.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L59-L117">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L59-L121">Source</a></sub></p>
 
 ## <a name="dictim.template/apply-templates">`apply-templates`</a><a name="dictim.template/apply-templates"></a>
 ``` clojure
@@ -324,7 +333,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
 ```
 
 Merges multiple templates into the supplied dictim, with merge? true.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L120-L127">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L124-L131">Source</a></sub></p>
 
 ## <a name="dictim.template/deep-merge">`deep-merge`</a><a name="dictim.template/deep-merge"></a>
 ``` clojure
@@ -360,7 +369,7 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L130-L148">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L134-L152">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
