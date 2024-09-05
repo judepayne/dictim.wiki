@@ -403,10 +403,10 @@ server2: ${server-name}-2
 
 In d2 comment lines are started with the character `#`.
 
-Dictim uses a two element vector where the first element is `:comment` and the second a string to model a comment.
+Dictim mirrors this; a comment is a string that starts with the character `#`;
 
 ````Clojure
-[:comment "Hans, accused of cheating"]
+"# Hans, accused of cheating"
 ````
 
 In d2:
@@ -415,16 +415,13 @@ In d2:
 "# Hans, accused of cheating"
 ````
 
-This means that `:comment` is a reserved word in dictim. Your shapes, connections and containers should not have the key `:comment`.
-
-
 
 ### Lists
 
 Lists are a second type of container, for a sequence of elements that should all be put on one line separated by semicolons:
 
 ````Clojure
-[:list [:a-shape "A shape"] [:b-shape "B Shape"] [:comment "all on one line"]]
+[:list [:a-shape "A shape"] [:b-shape "B Shape"] "# all on one line"]
 ````
 
 In d2:
@@ -493,7 +490,7 @@ For details of what these all do, please see the d2 [tour] (https://d2lang.com/t
 
 and don't forget the dictim reserved keywords:
 
-`:comment` `:list` and `:empty-lines`
+`:list` and `:empty-lines`
 
 keywords cannot be used in your shapes, connections and containers.
 
