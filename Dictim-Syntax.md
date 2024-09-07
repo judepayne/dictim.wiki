@@ -416,27 +416,29 @@ In d2:
 ````
 
 
-### Lists
+### Lists and Ordering
 
 Lists are a second type of container, for a sequence of elements that should all be put on one line separated by semicolons:
 
 ````Clojure
-[:list [:a-shape "A shape"] [:b-shape "B Shape"] "# all on one line"]
+[:list [:a-shape "A shape"] [:b-shape "B Shape"]]
 ````
 
 In d2:
 
 ````text
-"a-shape: A shape; b-shape: B shape; # all on one line"
+"a-shape: A shape; b-shape: B shape"
 ````
 
 Lists may not nest other lists.
 
 
-In d2, putting elements on one line doesn't have especially meaning except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering).
+In d2, putting elements on one line doesn't have a special meaning, except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering) - hence the need for `[:list <sequence-of-shapes-or-ctrs>]` in dictim. Note that only shapes or containers may be put into a list in dictim.
 
 
-In d2, this is a top level list. i.e. it occupies its own line in a d2 text file. There are inner lists as well in d2, which are surrounded by square brackets.
+In d2, this is a top level list. i.e. it occupies its own line in a d2 text file.
+
+There are inner lists as well in d2, which are surrounded by square brackets.
 
 We've seen an example of an inner-list already, with this shape, x, that participates in two styling classes
 
