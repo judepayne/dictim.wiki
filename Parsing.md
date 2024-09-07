@@ -43,4 +43,4 @@ user> (dictim
 
 The syntax of d2 is quite minimal. For example the parser can only tell the difference between shapes and attribute maps by knowing all of the d2 reserved keywords, so again it is worth noting that shapes, connections and containers should nver use keys which are d2 reserved keywords as detailed on the Dictim Syntax wiki page.
 
-Each element in d2 must be separated by a valid separator character, either `;` or `\n`.
+Each element in d2 must be separated by a valid separator character, either `;` or `\n`, but *note* that if multiple elements on a line of d2 are separated by a `;`, dictim assumes that is meaningful and gathers them in a `:list` (see Dictim syntax page).
