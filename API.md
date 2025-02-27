@@ -4,6 +4,7 @@
     -  [`opts`](#dictim.d2.compile/opts)
 -  [`dictim.d2.parse`](#dictim.d2.parse)  - Namespace for parsing d2 and returning dictim format.
     -  [`dictim`](#dictim.d2.parse/dictim) - Converts a d2 string to its dictim representation.
+    -  [`label-regex`](#dictim.d2.parse/label-regex)
     -  [`num-parses`](#dictim.d2.parse/num-parses) - Implementation detail: exposed for testing purposes only.
     -  [`parses-d2`](#dictim.d2.parse/parses-d2) - Implementation detail: exposed for testing purposes only.
 -  [`dictim.dot.compile`](#dictim.dot.compile)  - Namespace for compiling dictim to graphviz' dot.
@@ -58,13 +59,13 @@ Namespace for compiling dictim to d2
 
 Converts dictim elements to a formatted d2 string.
    Validates each element, throws an error if invalid.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L199-L208">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L204-L213">Source</a></sub></p>
 
 ## <a name="dictim.d2.compile/opts">`opts`</a><a name="dictim.d2.compile/opts"></a>
 
 
 
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L23-L23">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L26-L26">Source</a></sub></p>
 
 -----
 # <a name="dictim.d2.parse">dictim.d2.parse</a>
@@ -94,7 +95,13 @@ Converts a d2 string to its dictim representation.
      :flatten-lists?     if true, flattens lists where every element is a shape
                          with just a key, & no label or attrs.
      :retain-empty-lines?  If true, empty lines are retained in the dictim output.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L256-L374">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L267-L390">Source</a></sub></p>
+
+## <a name="dictim.d2.parse/label-regex">`label-regex`</a><a name="dictim.d2.parse/label-regex"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L95-L95">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/num-parses">`num-parses`</a><a name="dictim.d2.parse/num-parses"></a>
 ``` clojure
@@ -103,7 +110,7 @@ Converts a d2 string to its dictim representation.
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L244-L247">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L255-L258">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/parses-d2">`parses-d2`</a><a name="dictim.d2.parse/parses-d2"></a>
 ``` clojure
@@ -112,7 +119,7 @@ Implementation detail: exposed for testing purposes only
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L236-L240">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L247-L251">Source</a></sub></p>
 
 -----
 # <a name="dictim.dot.compile">dictim.dot.compile</a>

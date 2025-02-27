@@ -105,6 +105,11 @@ Here's the help of the dictim tool
                    changes. The specified template file will also be
                    watched. When used with watch, an output file must be
                    specified via the --output/ -o flag.
+  -t,  --template  Path to an edn/ json template file
+  -g,  --graph     Converts a dictim graph spec to dictim.
+                   applies a dictim template specified via the
+                   --template/ -t option.
+                   -j and -b options are also available.
   -v,  --version   Returns the version of dictm
   -h,  --help      Displays this help
 ````
@@ -335,6 +340,14 @@ where the file my_dict.edn contains
 ````
 (["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "test"])
 ````
+
+##### Graphspec
+
+The `--graph`\ `-g` option allows a graphspec to be passed and this is converted to dictim and then in turn d2 which is returned.
+
+A graphspec is a higher level api that sits above dictim itself; it is often useful to express the data to be visualized as a graph.
+
+The use of graphspec is detailed [here](https://github.com/judepayne/dictim.server/blob/main/docs/graph_ref.md)
 
 ##### Finally
 
