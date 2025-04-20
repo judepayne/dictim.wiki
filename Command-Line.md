@@ -84,7 +84,7 @@ Here's the help of the dictim tool
                    --parse has various other supplemental flags:
        --k         Convert keys to keywords when parsing d2 to dictim syntax edn
        --j         Converts the output of parse to dictim syntax json
-       --b         Additional to  -j: prettifies the json output of parse
+       --m         Additional to  -j: prettifies the json output of parse
   -w,  --watch     When used on its own, Watches an edn/ json dictim syntax file
                    and serves the resultant diagram in the default browser.
                    watch requires d2 to be installed and available on your
@@ -109,7 +109,11 @@ Here's the help of the dictim tool
   -g,  --graph     Converts a dictim graph spec to dictim.
                    applies a dictim template specified via the
                    --template/ -t option.
-                   -j and -b options are also available.
+                   -j and -m options are also available.
+  -f,  --flatten   Flattens supplied dictim to dictim.flat syntax.
+                   can be used with the -j and -m options.
+  -b,  --build     Builds supplied dictim.flat syntax into dictim syntax.
+                   can be used with the -j and -m options.
   -v,  --version   Returns the version of dictm
   -h,  --help      Displays this help
 ````
@@ -348,6 +352,35 @@ The `--graph`\ `-g` option allows a graphspec to be passed and this is converted
 A graphspec is a higher level api that sits above dictim itself; it is often useful to express the data to be visualized as a graph.
 
 The use of graphspec is detailed [here](https://github.com/judepayne/dictim.server/blob/main/docs/graph_ref.md)
+
+
+##### dictim.flat
+
+The `--flatten`\ `-g` and `--build`\'-b\ options are for converting dictim syntax to and from dictim.flat syntax. e.g.
+
+
+````
+dictim --flatten '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
+````
+
+results in
+
+````
+({:type :shape, :key "John", :meta {:label "Manager"}} {:type :shape, :key "Pauli", :meta {:label "Developer"}} {:type :conn, :key ["John" "->" "Pauli"], :meta {:label "I wish I still had your job"}})
+````
+
+and
+
+````
+bb dictim.jar --build '({:type :shape, :key "John", :meta {:label "Manager"}} {:type :shape, :key "Pauli", :meta {:label "Developer"}} {:type :conn, :key ["John" "->" "Pauli"], :meta {:label "I wish I still had your job"}})'
+````
+
+returns
+
+````
+(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])
+````
+
 
 ##### Finally
 
