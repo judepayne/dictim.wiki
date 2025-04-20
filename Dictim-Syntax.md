@@ -35,8 +35,8 @@ If dictim's nested syntax is not what you require, there are two other options:
   - [Globs](#Globs)
   - [Imports](#Imports)
 - [Gotchas](#Gotchas)
-- [Json syntax](#Json-syntax)
-- [Flat Dictim Syntax](#Flat-Dictim-syntax)
+- [Json Format](#json-format)
+
 
 ## Dictim Syntax Specification
 
@@ -416,7 +416,7 @@ In d2:
 ````
 
 
-### Lists and Ordering
+### Lists
 
 Lists are a second type of container, for a sequence of elements that should all be put on one line separated by semicolons:
 
@@ -592,7 +592,7 @@ would not produce a shape in the diagram. It's *purpose* is to style and the dic
 i.e. it's an attribute.
 
 
-## dictim syntax in json format
+## Json Format
 
 dictim is made from plain Clojure data structures; vectors and maps which have their json equivalents as arrays and objects. Edn dictim and Json dictim therefore look very close and have the same syntax; only the format is different.
 
@@ -639,27 +639,3 @@ in json becomes
 ````
 
 The Utilities page details how to convert to/ from json.
-
-## Flat Dictim Syntax Specification
-
-In flat dictim, every element is represented by a Clojure map with the same form:
-
-````text
-{:type <element type i.e. :shape/:ctr/:conn/:cmt/:attrs>
- :key <key for the element>
- :meta <a map of all other meta data about the element, e.g. it's label and attrs>
- :parent <the key of the parent element (lists and containers)>
- .. <any other keys you'd like to add!>}
-````
-
-The flat, homogenous nature of the syntax makes it easier to manipulate than dictim.
-
-The `dicitim.flat` namespace has utility functions for flattening and (re)building dictim to\from flat dictim.
-
-`:key` is a key generated for the element. For a shape or container, it is its key. For a connection, the connection information as a vector e.g. `[:a "->" :b]`, for a comment, the comment string itself, for an attribute map, the map itself and for a list a sequence of the contained elements' keys.
-
-`:meta` is all the other information needed in the 'dictim format (as opposed to 'flat dictim') element. It's a map with up to two keys; `:label` and `:attrs`
-
-`:parent` is created during the flattening process (dictim -> flat dictim) and use in the rebuilding process.
-
-Please see the [Uitilties](https://github.com/judepayne/dictim/wiki/Utilities) page for more information about working with flat dictim.
