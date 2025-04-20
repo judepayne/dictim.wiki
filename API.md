@@ -11,7 +11,7 @@
     -  [`dot`](#dictim.dot.compile/dot) - Converts dictim elements to a (formatted) dot string.
 -  [`dictim.flat`](#dictim.flat)  - Namespace for flattening and (re)building dictim.
     -  [`build`](#dictim.flat/build) - Builds a sequence of flat-dictim elements into dictim.
-    -  [`flat`](#dictim.flat/flat) - Flattens dictim elements into flat-dictim format.
+    -  [`flatten`](#dictim.flat/flatten) - Flattens dictim elements into flat-dictim format.
 -  [`dictim.format`](#dictim.format)  - Namespace for formatting d2 output of dictim.
     -  [`fmt`](#dictim.format/fmt) - Formats a d2 string.
     -  [`fmt-json`](#dictim.format/fmt-json) - Formats a json string.
@@ -95,13 +95,13 @@ Converts a d2 string to its dictim representation.
      :flatten-lists?     if true, flattens lists where every element is a shape
                          with just a key, & no label or attrs.
      :retain-empty-lines?  If true, empty lines are retained in the dictim output.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L267-L390">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L270-L393">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/label-regex">`label-regex`</a><a name="dictim.d2.parse/label-regex"></a>
 
 
 
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L95-L95">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L96-L96">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/num-parses">`num-parses`</a><a name="dictim.d2.parse/num-parses"></a>
 ``` clojure
@@ -110,7 +110,7 @@ Converts a d2 string to its dictim representation.
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L255-L258">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L258-L261">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/parses-d2">`parses-d2`</a><a name="dictim.d2.parse/parses-d2"></a>
 ``` clojure
@@ -119,7 +119,7 @@ Implementation detail: exposed for testing purposes only
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L247-L251">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L250-L254">Source</a></sub></p>
 
 -----
 # <a name="dictim.dot.compile">dictim.dot.compile</a>
@@ -156,16 +156,16 @@ Namespace for flattening and (re)building dictim.
 ```
 
 Builds a sequence of flat-dictim elements into dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L152-L163">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L162-L173">Source</a></sub></p>
 
-## <a name="dictim.flat/flat">`flat`</a><a name="dictim.flat/flat"></a>
+## <a name="dictim.flat/flatten">`flatten`</a><a name="dictim.flat/flatten"></a>
 ``` clojure
 
-(flat elems)
+(flatten & elems)
 ```
 
 Flattens dictim elements into flat-dictim format.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L122-L131">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L131-L140">Source</a></sub></p>
 
 -----
 # <a name="dictim.format">dictim.format</a>

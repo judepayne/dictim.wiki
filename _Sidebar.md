@@ -4,7 +4,9 @@ Pages:
 
 ### [API](https://github.com/judepayne/dictim/wiki/API)
 
-### [Dictim syntax](https://github.com/judepayne/dictim/wiki/Dictim-Syntax)
+### [dictim syntax](https://github.com/judepayne/dictim/wiki/dictim-syntax)
+
+### [dictim.flat](https://github.com/judepayne/dictim/wiki/dictim.flat)
 
 ### [Compilation](https://github.com/judepayne/dictim/wiki/Compilation)
 
