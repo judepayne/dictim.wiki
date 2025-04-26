@@ -41,6 +41,12 @@
     -  [`test-fn`](#dictim.tests/test-fn) - When passed a sequence of <test> <value> pairs, returns a 1-arity function that evaluates each test against the argument passed to the function and returns the value associated with the first true test.
     -  [`test-fn-merge`](#dictim.tests/test-fn-merge) - When passed a sequence of <test> <value> pairs, returns a 1-arity function that evaluates each test against the argument passed to the function and returns the value associated by merging the values of all true test.
     -  [`valid-test?`](#dictim.tests/valid-test?) - Returns true if a data-form test is valid.
+-  [`dictim.walk`](#dictim.walk) 
+    -  [`keywordize-keys`](#dictim.walk/keywordize-keys) - keywordizes keys in the supplied dictim elements, including attr keys.
+    -  [`postwalk`](#dictim.walk/postwalk) - Similar to clojure.walk/postwalk but for dictim.
+    -  [`prewalk`](#dictim.walk/prewalk) - Similar to clojure.walk/prewalk but for dictim.
+    -  [`stringify-keys`](#dictim.walk/stringify-keys) - converts keys to strings in the supplied dictim elements, including attr keys.
+    -  [`walk`](#dictim.walk/walk) - Similar to clojure.walk/walk but refined for dictim.
 
 -----
 # <a name="dictim.d2.compile">dictim.d2.compile</a>
@@ -156,7 +162,7 @@ Namespace for flattening and (re)building dictim.
 ```
 
 Builds a sequence of flat-dictim elements into dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L162-L173">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L188-L200">Source</a></sub></p>
 
 ## <a name="dictim.flat/flatten">`flatten`</a><a name="dictim.flat/flatten"></a>
 ``` clojure
@@ -165,7 +171,7 @@ Builds a sequence of flat-dictim elements into dictim.
 ```
 
 Flattens dictim elements into flat-dictim format.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L131-L140">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/flat.cljc#L157-L166">Source</a></sub></p>
 
 -----
 # <a name="dictim.format">dictim.format</a>
@@ -403,7 +409,7 @@ Similar to clojure.walk/walk but refined for dictim. Only walks into
 ```
 
 Returns the attrs of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L46-L48">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L47-L49">Source</a></sub></p>
 
 ## <a name="dictim.tests/children">`children`</a><a name="dictim.tests/children"></a>
 
@@ -411,7 +417,7 @@ Returns the attrs of a dictim element
 
 
 Returns the children elements of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L52-L52">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L53-L53">Source</a></sub></p>
 
 ## <a name="dictim.tests/element-type">`element-type`</a><a name="dictim.tests/element-type"></a>
 ``` clojure
@@ -421,7 +427,7 @@ Returns the children elements of a dictim element
 
 Returns the dictim element type as a string. Either:
    shape, conn, conn-ref, ctr, attrs, quikshape, cmt, empty-lines, list, elements or nil
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L78-L82">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L79-L83">Source</a></sub></p>
 
 ## <a name="dictim.tests/key">`key`</a><a name="dictim.tests/key"></a>
 
@@ -437,7 +443,7 @@ Returns the key of a dictim element
 
 
 returns the keys of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L63-L63">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L64-L64">Source</a></sub></p>
 
 ## <a name="dictim.tests/label">`label`</a><a name="dictim.tests/label"></a>
 
@@ -445,7 +451,7 @@ returns the keys of a dictim element
 
 
 Returns the label of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L32-L32">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L33-L33">Source</a></sub></p>
 
 ## <a name="dictim.tests/set-attrs!">`set-attrs!`</a><a name="dictim.tests/set-attrs!"></a>
 
@@ -453,7 +459,7 @@ Returns the label of a dictim element
 
 
 Sets the attrs of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L99-L101">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L100-L102">Source</a></sub></p>
 
 ## <a name="dictim.tests/set-label!">`set-label!`</a><a name="dictim.tests/set-label!"></a>
 
@@ -461,7 +467,7 @@ Sets the attrs of a dictim element
 
 
 Sets the attrs of a dictim element
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L118-L120">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L119-L121">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-elem">`test-elem`</a><a name="dictim.tests/test-elem"></a>
 ``` clojure
@@ -470,7 +476,7 @@ Sets the attrs of a dictim element
 ```
 
 Checks that that elem conforms to the tests.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L284-L288">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L285-L289">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn">`test-fn`</a><a name="dictim.tests/test-fn"></a>
 ``` clojure
@@ -483,7 +489,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated with the first true test. Either `:else` or `"else"`
    can be used in the second last position to create a catch all clause in the
    function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L316-L325">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L317-L326">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn-merge">`test-fn-merge`</a><a name="dictim.tests/test-fn-merge"></a>
 ``` clojure
@@ -496,7 +502,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated by merging the values of all true test.
    Either `:else` or `"else"` can be used in the second last position to
    create a catch all clause in the function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L328-L337">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L329-L338">Source</a></sub></p>
 
 ## <a name="dictim.tests/valid-test?">`valid-test?`</a><a name="dictim.tests/valid-test?"></a>
 ``` clojure
@@ -509,4 +515,60 @@ Returns true if a data-form test is valid. A test may be simple, i.e. in the for
    or use the "and" "or" keywords to arbitrarily nest simple tests. e.g.
    ["and" ["=" "element-type" "shape"]
              ["or" ["=" "key" "app14181"] ["=" "key" "app14027"]]]
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L193-L200">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L194-L201">Source</a></sub></p>
+
+-----
+# <a name="dictim.walk">dictim.walk</a>
+
+
+
+
+
+
+## <a name="dictim.walk/keywordize-keys">`keywordize-keys`</a><a name="dictim.walk/keywordize-keys"></a>
+``` clojure
+
+(keywordize-keys & elems)
+```
+
+keywordizes keys in the supplied dictim elements, including attr keys.
+   key strings with spaces are not keywordized.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/walk.cljc#L113-L118">Source</a></sub></p>
+
+## <a name="dictim.walk/postwalk">`postwalk`</a><a name="dictim.walk/postwalk"></a>
+``` clojure
+
+(postwalk f element)
+```
+
+Similar to clojure.walk/postwalk but for dictim.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/walk.cljc#L51-L54">Source</a></sub></p>
+
+## <a name="dictim.walk/prewalk">`prewalk`</a><a name="dictim.walk/prewalk"></a>
+``` clojure
+
+(prewalk f element)
+```
+
+Similar to clojure.walk/prewalk but for dictim.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/walk.cljc#L57-L60">Source</a></sub></p>
+
+## <a name="dictim.walk/stringify-keys">`stringify-keys`</a><a name="dictim.walk/stringify-keys"></a>
+``` clojure
+
+(stringify-keys & elems)
+```
+
+converts keys to strings in the supplied dictim elements, including attr keys.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/walk.cljc#L121-L125">Source</a></sub></p>
+
+## <a name="dictim.walk/walk">`walk`</a><a name="dictim.walk/walk"></a>
+``` clojure
+
+(walk inner outer element)
+```
+
+Similar to clojure.walk/walk but refined for dictim. Only walks into
+   children of elements that have children (e.g. :elements/:list/:ctr
+    and the top level of attrs
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/walk.cljc#L9-L48">Source</a></sub></p>

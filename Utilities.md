@@ -72,4 +72,4 @@ Similar to `clojure.walk` the functions `walk-dictim`, `prewalk-dictim` and `pos
 
 Multimethods are accessing parts of a dictim element are used in the test functionality of `add-styles` but could be useful elsewhere.
 
-These are `key`, `keys`, `label`, `children`, `element-type`
+These are `key`, `keys`, `label`, `children`, `element-type` and are available in the `dictim.tests` namespace.

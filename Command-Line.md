@@ -5,7 +5,9 @@ You can install dictim as a command line tool directly without needing to have d
 
 There are two ways to install the dictim command line tool; as a native build for mac, linux and Windows or as a universal script that runs under babashka.
 
-The native builds under available to download from the dictim github releases [page](https://github.com/judepayne/dictim/releases). Instructions for the babashka script are as follows..
+The native builds under available to download from the dictim github releases [page](https://github.com/judepayne/dictim/releases).
+
+Instructions for the babashka script are as follows..
 
 
 ### Prerequisites for babashka script
@@ -57,65 +59,67 @@ bb dictim.jar -h
 Here's the help of the dictim tool
 
 ````bash
-  -c,  --compile   Compiles supplied dictim to d2
-                   The value supplied to --compile may be either
-                     - a edn/ json dictim syntax string (in single quotes)
-                     - ommitted in which case *std-in* is read
+  -c,   --compile    Compiles supplied dictim to d2
+                     The value supplied to --compile may be either
+                       - a edn/ json dictim syntax string (in single quotes)
+                       - ommitted in which case *std-in* is read
 
-                   An edn/ json template file may be specified via
-                   --template/ -t which causes the template to be applied
-                   during compilation.
+                     An edn/ json template file may be specified via
+                     --template/ -t which causes the template to be applied
+                     during compilation.
 
-                   compile may be used with watch (--watch/ -w) in which
-                   case, the watched file will be recompiled whenever it
-                   changes. If a --template/-t file is also specified then
-                   that file will also be watched. When used with watch, an
-                   output file must be specified via the --output/ -o flag.
-  -p,  --parse     Parses supplied d2 into dictim
-                   The value supplied to --parse may be either
-                     - a d2 string (in single quotes)
-                     - ommitted in which case *std-in* is read
+                     compile may be used with watch (--watch/ -w) in which
+                     case, the watched file will be recompiled whenever it
+                     changes. If a --template/-t file is also specified then
+                     that file will also be watched. When used with watch, an
+                     output file must be specified via the --output/ -o flag.
+  -p,   --parse      Parses supplied d2 into dictim
+                     The value supplied to --parse may be either
+                       - a d2 string (in single quotes)
+                       - ommitted in which case *std-in* is read
 
-                   parse may be used with watch (--watch/ -w) in which
-                   case, the watched file will be recompiled whenever it
-                   changes. When used with watch, an output file must be
-                   specified via the --output/ -o flag.
+                     parse may be used with watch (--watch/ -w) in which
+                     case, the watched file will be recompiled whenever it
+                     changes. When used with watch, an output file must be
+                     specified via the --output/ -o flag.
 
-                   --parse has various other supplemental flags:
-       --k         Convert keys to keywords when parsing d2 to dictim syntax edn
-       --j         Converts the output of parse to dictim syntax json
-       --m         Additional to  -j: prettifies the json output of parse
-  -w,  --watch     When used on its own, Watches an edn/ json dictim syntax file
-                   and serves the resultant diagram in the default browser.
-                   watch requires d2 to be installed and available on your
-                   path. watch has sub option settings:
-                   (d2) layout, (d2) theme, scale and debug:
-  -l,  --layout    d2 layout engine name; dagre/ elk/ tala
-  -th, --theme     d2 theme id. See https://d2lang.com/tour/themes
-       --d         debug for Watch: Shows interim d2 in the browser.
-  -s,  --scale     determines the svg scaling factor used by d2. default is 1.0
-  -a,  --apply-tmp Applies a dictim template to d2.
-                   Parses suppled d2 into dictim (taking the usual optional
-                   supplemental flags for parse), merges in a dictim template
-                   specified via the --template/ -t otpion, and compiles the
-                   result back into d2.
+                      --parse has various other supplemental flags: -k, -j & -m
+  -k,   --keywordize Converts edn format dictim keys to keywords.
+        --j          Converts the output of parse to dictim syntax json.
+        --m          Additional to  -j: prettifies the json output of parse.
+  -st,  --stringify  Converts edn format dictim keys to strings.
+  -w,   --watch      When used on its own, Watches an edn/ json dictim syntax file
+                     and serves the resultant diagram in the default browser.
+                     watch requires d2 to be installed and available on your
+                     path. watch has sub option settings:
+                     (d2) layout, (d2) theme, scale and debug:
+  -l,   --layout     d2 layout engine name; dagre/ elk/ tala.
+  -th,  --theme      d2 theme id. See https://d2lang.com/tour/themes.
+        --d          debug for Watch: Shows interim d2 in the browser.
+  -s,   --scale      determines the svg scaling factor used by d2. default is 1.0
+  -a,   --apply-tmp  Applies a dictim template to d2.
+                     Parses suppled d2 into dictim (taking the usual optional
+                     supplemental flags for parse), merges in a dictim template
+                     specified via the --template/ -t otpion, and compiles the
+                     result back into d2.
 
-                   apply-tmp may be used with watch (--watch/ -w) in which
-                   case, the watched file will be round-tripped whenever it
-                   changes. The specified template file will also be
-                   watched. When used with watch, an output file must be
-                   specified via the --output/ -o flag.
-  -t,  --template  Path to an edn/ json template file
-  -g,  --graph     Converts a dictim graph spec to dictim.
-                   applies a dictim template specified via the
-                   --template/ -t option.
-                   -j and -m options are also available.
-  -f,  --flatten   Flattens supplied dictim to dictim.flat syntax.
-                   can be used with the -j and -m options.
-  -b,  --build     Builds supplied dictim.flat syntax into dictim syntax.
-                   can be used with the -j and -m options.
-  -v,  --version   Returns the version of dictm
-  -h,  --help      Displays this help
+                     apply-tmp may be used with watch (--watch/ -w) in which
+                     case, the watched file will be round-tripped whenever it
+                     changes. The specified template file will also be
+                     watched. When used with watch, an output file must be
+                     specified via the --output/ -o flag.
+  -t,   --template   Path to an edn/ json template file.
+  -g,   --graph      Converts a dictim graph spec to dictim.
+                     applies a dictim template specified via the
+                     --template/ -t option.
+                     -j and -m options are also available.
+  -f,   --flatten    Flattens supplied dictim to dictim.flat syntax.
+                     can be used with the -j and -m options.
+  -b,   --build      Builds supplied dictim.flat syntax into dictim syntax.
+                     can be used with the -j and -m options.
+  -val, --validate   determines if supplied edn format dictim is valid.
+  -v,   --version    Returns the version of dictm.
+  -h,   --help       Displays this help.
 ````
 
 The main functions are `--compile` (or `-c`), `--parse` (or `-p`), `--apply-tmp` (or `a`) short for apply-template,  and  `--watch` (or `-w`)
@@ -235,15 +239,15 @@ $ dictim -k --parse 'aShape: I am a Shape'
 
 ````bash
 $ dictim -j -p 'aShape: I am a Shape'
-[ [ "aShape", "I am a Shape" ] ]
+[[ "aShape", "I am a Shape" ]]
 ````
 
-and `-b` beautifies/ prettifies the json which can be useful when parsing larger pieces of d2.
+and `-m` beautifies/ prettifies the json which can be useful when parsing larger pieces of d2.
 
 Like compile, when when the argument to `parse` is omitted, standard in is read.
 
 ```bash
-$ dictim -j -b --parse < the_d2.d2
+$ dictim -j -m --parse < the_d2.d2
 ...
 ````
 
@@ -354,7 +358,7 @@ A graphspec is a higher level api that sits above dictim itself; it is often use
 The use of graphspec is detailed [here](https://github.com/judepayne/dictim.server/blob/main/docs/graph_ref.md)
 
 
-##### dictim.flat
+##### Building and flattening: dictim.flat syntax
 
 The `--flatten`\ `-g` and `--build`\'-b\ options are for converting dictim syntax to and from dictim.flat syntax. e.g.
 
@@ -379,6 +383,55 @@ returns
 
 ````
 (["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])
+````
+
+
+##### Stringify and keywordize
+
+When working with edn format, either as an option when parsing from d2 or for use on their own, you can stringify (`--stringify`\`-st`) or keyworize (`--keywordize`\'-k') dictim element keys.
+
+For example
+
+````
+dictim -k '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
+````
+
+results in
+
+````
+([:John "Manager"]
+ [:Pauli "Developer"]
+ [:John "->" :Pauli "I wish I still had your job"])
+````
+
+whereas
+
+````
+dictim -st '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
+````
+
+results in
+
+````
+(["John" "Manager"]
+ ["Pauli" "Developer"]
+ ["John" "->" "Pauli" "I wish I still had your job"])
+````
+
+##### Validate
+
+The `-val`\`--validate` option validates dictim resulting in either true
+
+````
+dictim -val '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
+true
+````
+
+when the supplied dictim is valid, or a meaingful error messaage when it's not.
+
+`````
+dictim -val '(["John" "Manager" "this element is" "invalid"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
+Error: ["John" "Manager" "this element is" "invalid"] is invalid.
 ````
 
 
