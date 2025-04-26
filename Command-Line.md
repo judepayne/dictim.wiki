@@ -360,7 +360,7 @@ The use of graphspec is detailed [here](https://github.com/judepayne/dictim.serv
 
 ##### Building and flattening: dictim.flat syntax
 
-The `--flatten`\ `-g` and `--build`\'-b\ options are for converting dictim syntax to and from dictim.flat syntax. e.g.
+The `--flatten`\ `-g` and `--build`\ '-b\ options are for converting dictim syntax to and from dictim.flat syntax. e.g.
 
 
 ````
@@ -388,7 +388,7 @@ returns
 
 ##### Stringify and keywordize
 
-When working with edn format, either as an option when parsing from d2 or for use on their own, you can stringify (`--stringify`\`-st`) or keyworize (`--keywordize`\'-k') dictim element keys.
+When working with edn format, either as an option when parsing from d2 or for use on their own, you can stringify (`--stringify`\ `-st`) or keyworize (`--keywordize`\ `-k`) dictim element keys.
 
 For example
 
@@ -420,7 +420,7 @@ results in
 
 ##### Validate
 
-The `-val`\`--validate` option validates dictim resulting in either true
+The `-val`\ `--validate` option validates dictim resulting in either true
 
 ````
 dictim -val '(["John" "Manager"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
