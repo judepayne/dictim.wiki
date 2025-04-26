@@ -429,7 +429,7 @@ true
 
 when the supplied dictim is valid, or a meaingful error messaage when it's not.
 
-`````
+````
 dictim -val '(["John" "Manager" "this element is" "invalid"] ["Pauli" "Developer"] ["John" "->" "Pauli" "I wish I still had your job"])'
 Error: ["John" "Manager" "this element is" "invalid"] is invalid.
 ````
