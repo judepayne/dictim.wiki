@@ -26,6 +26,7 @@ If dictim's nested syntax is not what you require, there are two other options:
 - [Attributes](#Attributes)
   - [Classes](#Classes)
   - [Vars](#Vars)
+  - [Legends](#d2-legend)
 - [Comments](#Comments)
 - [Lists](#Lists)
 - [Empty Lines](#Empty-Lines)
@@ -397,6 +398,105 @@ Substitutions in dictim are the same as in d2. For example, substituting the abo
 ````Clojure
 server2: ${server-name}-2
 ````
+
+
+#### d2-legend
+
+[!Note]
+This part of the dictim syntax is valid in dot, but has no special meaning
+
+[d2-docs](https://d2lang.com/tour/legend)
+
+The `d2-legend` is a special variable introduced in d2 v0.7.0 that allows you to create diagram legends. Legends help
+explain the meaning of different shapes, connections, and relationships in your diagrams.
+
+##### Basic Usage
+
+In dictim, `d2-legend` is placed inside a `vars` block and contains a list of diagram elements that define the legend
+entries:
+
+```clojure
+{"vars"
+ {"d2-legend"
+  [:list
+   ["microservice" {"label" "Microservice", "shape" "hexagon"}]
+   ["database" "Database" {"shape" "cylinder"}]
+   ["microservice" "<->" "database" "API Connection"]]}}
+```
+
+This compiles to:
+
+````clojure
+vars: {
+  d2-legend: {
+	microservice: Microservice {
+	  shape: hexagon
+	}
+	database: Database {
+	  shape: cylinder
+	}
+	microservice <-> database: API Connection
+  }
+}
+````
+
+Legend Content
+
+The d2-legend can contain any combination of:
+
+- Shapes: Define example shapes that appear in your diagram
+- Connections: Show different types of relationships
+- Styled elements: Demonstrate visual patterns used in the diagram
+
+Example with Multiple Element Types
+
+````clojure
+{"vars"
+ {"d2-legend"
+  [:list
+   ;; Shape examples
+   ["good-service" {"label" "Healthy Service", "style.fill" "green"}]
+   ["bad-service" {"label" "Unhealthy Service", "style.fill" "red"}]
+
+   ;; Connection examples  
+   ["good-service" "<->" "bad-service" "Good relationship"
+	{"style.stroke" "green", "style.stroke-width" 2}]
+   ["good-service" "->" "bad-service" "Poor relationship"
+	{"style.stroke" "red", "style.stroke-dash" 3}]]}}
+````
+
+Key Points
+
+1. Location: d2-legend must be placed inside a vars block
+2. Format: Always use [:list ...] to contain the legend elements
+3. Content: Can include shapes, connections, and any other diagram elements
+4. Styling: Legend elements can have their own styling to demonstrate visual patterns
+5. Purpose: Helps viewers understand the meaning of different visual elements in your diagram
+
+Integration with Main Diagram
+
+The d2-legend is typically used alongside your main diagram content, as in this dictim:
+
+````clojure
+(
+;; Main diagram
+[["frontend" "Frontend App"]
+ ["api" "API Service" {"shape" "hexagon", "style.fill" "green"}]
+ ["db" "Database" {"shape" "cylinder"}]
+ ["frontend" "->" "api" "requests"]
+ ["api" "<->" "db" "queries"]]
+
+;; Legend explaining the visual patterns
+{"vars"
+ {"d2-legend"
+  [:list
+   ["service" {"label" "Healthy Service", "shape" "hexagon", "style.fill" "green"}]
+   ["service" "->" "data" "Data flow"]
+   ["service" "<->" "data" "Bidirectional sync"]]}}
+)
+
+This creates a legend that explains what the green hexagons and different arrow types mean in your diagram.
+```
 
 
 ### Comments
