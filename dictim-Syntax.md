@@ -27,6 +27,7 @@ If dictim's nested syntax is not what you require, there are two other options:
   - [Classes](#Classes)
   - [Vars](#Vars)
   - [Legends](#d2-legend)
+- [Directives](#Directives)
 - [Comments](#Comments)
 - [Lists](#Lists)
 - [Empty Lines](#Empty-Lines)
@@ -497,6 +498,51 @@ The d2-legend is typically used alongside your main diagram content, as in this 
 
 This creates a legend that explains what the green hexagons and different arrow types mean in your diagram.
 ```
+
+
+### Directives
+
+In d2, certain top-level declarations are syntactically ambiguous - they could be parsed as either containers or
+attributes. Examples include:
+
+````d2
+**: suspend
+direction: down
+*.style.fill: red
+````
+
+While d2 treats these ambiguously (the distinction doesn't matter functionally in d2), dictim's syntax strictly
+differentiates between containers and attributes:
+
+- Containers: `["key" "label" {...}] or ["key" {...}]`
+- Attributes: `{"key" "value"}`
+
+Design Decision
+
+For ambiguous top-level cases, dictim makes a deliberate choice to parse them as attributes (internally called
+"directives"). This means:
+
+````d2
+**: suspend
+````
+
+Parses as:
+`{"**" "suspend"}  ; attribute`
+
+Rather than:
+`["**" "suspend"]  ; container with label`
+
+Rationale
+
+This design choice ensures:
+1. Consistency - All top-level global styling and configuration declarations follow the same pattern
+2. Clarity - The distinction between containers (structural elements) and directives (styling/configuration) is explicit
+ in dictim syntax
+3. Predictability - Developers can rely on consistent parsing behavior for ambiguous d2 patterns
+
+When these directives are compiled back to d2, they produce the original ambiguous syntax, maintaining full d2
+compatibility while providing clearer structure in dictim format.
+
 
 
 ### Comments
