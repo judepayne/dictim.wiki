@@ -744,12 +744,13 @@ The `&` prefix applies the attribute, while `!&` excludes or negates it.
 
 #### Imports
 
-> [!NOTE]
-> This d2 symbol to denote an import '@' is not permitted in dot as a shape/ container/ connection key.
-
 [d2 documentation](https://d2lang.com/tour/imports)
 
-Imports in d2 are represented by the `@` symbol which is compiled and parsed by dictim.
+Imports in d2 are represented by the `@` symbol which is compiled and parsed by dictim. Imports are modelled as shapes, e.g.:
+
+```clojure
+["@x.d2"]
+```
 
 ##### Spread Imports
 
