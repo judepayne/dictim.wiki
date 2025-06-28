@@ -93,9 +93,10 @@ Examples with the optional parts missing:
 ["person A" "A person called Mike"]
 ["person A"]
 [:people.personA]
+[:architect "System Architect" {:shape "c4-person"}]
 ````
 
-are all valid shapes. The last one denotes that 'personA' is inside a container called `people`
+are all valid shapes. The last one denotes that 'personA' is inside a container called `people`. The final example shows a C4 diagram person shape.
 
 d2 offers a shortcut for creating a shape and styling one aspect of it at the same time.
 
@@ -188,8 +189,8 @@ Multiple connections have to share the same label and attributes if those are sp
 
 #### Referencing connections
 
-[!Note]
-This part of the dictim syntax applies to d2 only
+> [!NOTE]
+> This part of the dictim syntax applies to d2 only
 
 Connection references are a way of referring to a connection that you've already specified, either to style it or null it out.
 
@@ -217,6 +218,22 @@ You can null out a connection reference by
 ````
 
 will not be displayed.
+
+##### Suspend/Unsuspend
+
+Connection references can be suspended or unsuspended:
+
+````clojure
+[:x "->" :y [0] :suspend]
+[:x "->" :y [1] :unsuspend]
+````
+
+This compiles to:
+
+````text
+(x -> y)[0]: suspend
+(x -> y)[1]: unsuspend
+````
 
 
 ### Containers
@@ -258,8 +275,8 @@ Containers may nest other containers which may nest ... and so on.
 
 ### Special Objects
 
-[!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+> [!NOTE]
+> This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2 docs](https://d2lang.com/tour/text)
 
@@ -326,8 +343,8 @@ Please note that in dictim, attributes that exist as standalone elements at the 
 
 #### Classes
 
-[!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+> [!NOTE]
+> This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2 docs](https://d2lang.com/tour/classes)
 
@@ -373,8 +390,8 @@ As per d2, a class definition is later used on a shape, container or edge, for e
 
 #### Vars
 
-[!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+> [!NOTE]
+> This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2 docs](https://d2lang.com/tour/vars)
 
@@ -403,8 +420,8 @@ server2: ${server-name}-2
 
 #### d2-legend
 
-[!Note]
-This part of the dictim syntax is valid in dot, but has no special meaning
+> [!NOTE]
+> This part of the dictim syntax is valid in dot, but has no special meaning
 
 [d2-docs](https://d2lang.com/tour/legend)
 
@@ -592,8 +609,8 @@ We've seen an example of an inner-list already, with this shape, x, that partici
 {"x.class" [:list "uno" "dos"]}
 ````
 
-[!Note]
-Inner lists are not allowed in dot
+> [!NOTE]
+> Inner lists are not allowed in dot
 
 
 ### Empty Lines
@@ -623,7 +640,7 @@ The list of reserved keywords:
 'shape' 'label' 'source-arrowhead' 'target-arrowhead' 
 'near' 'icon' 'width' 'height' 'constraint' 'direction'
 'tooltip' 'style' 'class' 'grid-rows' 'grid-columns'
-'link'
+'link' 'level' 'src' 'dst'
 
 and sub-keys of style....
 
@@ -655,9 +672,9 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 
 #### Globs
 
-[!Note]
-Globs/asterisks and ampersands are not valid syntax in shape, container, connection keys in the dot language.
-In labels, they are fine.
+> [!NOTE]
+> Globs/asterisks and ampersands are not valid syntax in shape, container, connection keys in the dot language.
+> In labels, they are fine.
 
 
 [d2 documentation](https://d2lang.com/tour/globs)
@@ -688,15 +705,65 @@ Secondly, in connection keys to indicate multiple connections. The dictim elemen
 indicates that there should be connections between all three shapes in zone-A and load balancer.
 
 
+#### Prefix Attributes
+
+D2 supports prefixed attributes using `&` and `!&` for advanced filtering and control. Dictim preserves these prefixes:
+
+##### Level Filtering
+
+The `&level` attribute controls diagram level visibility:
+
+````clojure
+{:&level 3}
+````
+
+This compiles to:
+
+````text
+&level: 3
+````
+
+##### Source/Destination Control
+
+Connection source and destination attributes can be prefixed:
+
+````clojure
+{:&src "external-api"}
+{:!&dst "internal-db"}
+````
+
+These compile to:
+
+````text
+&src: external-api
+!&dst: internal-db
+````
+
+The `&` prefix applies the attribute, while `!&` excludes or negates it.
+
 
 #### Imports
 
-[!Note]
-This d2 symbol to denote an import '@' is not permitted in dot as a shape/ container/ connection key.
+> [!NOTE]
+> This d2 symbol to denote an import '@' is not permitted in dot as a shape/ container/ connection key.
 
 [d2 documentation](https://d2lang.com/tour/imports)
 
 Imports in d2 are represented by the `@` symbol which is compiled and parsed by dictim.
+
+##### Spread Imports
+
+Dictim also supports D2's spread import syntax using `...@` for importing and spreading elements from other files:
+
+````clojure
+["...@shared/common-styles.d2"]
+````
+
+This compiles to:
+
+````text
+...@shared/common-styles.d2
+````
 
 
 #### Layers, scenarios and steps
