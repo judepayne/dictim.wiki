@@ -92,8 +92,8 @@ Examples with the optional parts missing:
 [:personA]
 ["person A" "A person called Mike"]
 ["person A"]
-[:people.personA]
 [:architect "System Architect" {:shape "c4-person"}]
+[:people.personA]
 ````
 
 are all valid shapes. The last one denotes that 'personA' is inside a container called `people`. The final example shows a C4 diagram person shape.
