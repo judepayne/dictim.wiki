@@ -7,6 +7,9 @@ There are two ways to install the dictim command line tool; as a native build fo
 
 The native builds under available to download from the dictim github releases [page](https://github.com/judepayne/dictim/releases).
 
+> [!NOTE]
+> It's a work in progress to make the dictim binary available via homebrew, winget etc..
+
 Instructions for the babashka script are as follows..
 
 
@@ -54,7 +57,19 @@ bb dictim.jar -h
 (to see the help)  
 
 
-### Using the dictim command line tool
+### Usage summary
+
+The main functions are `--compile` (or `-c`), `--parse` (or `-p`), `--apply-tmp` (or `a`) short for apply-template,  and  `--watch` (or `-w`)
+
+**jump to section**
+
+- [compile](#Compile) - compiles dictim (format) to d2
+- [parse](#Parse) - covnerts d2 to dictim
+- [apply template](#Apply-template) - applies a (style) template to dictim
+- [watch](#Watch) - watches a dictim file and serves the diagram produced by d2 whenever it changes.
+
+
+### Usage in depth
 
 Here's the help of the dictim tool
 
@@ -121,8 +136,6 @@ Here's the help of the dictim tool
   -v,   --version    Returns the version of dictm.
   -h,   --help       Displays this help.
 ````
-
-The main functions are `--compile` (or `-c`), `--parse` (or `-p`), `--apply-tmp` (or `a`) short for apply-template,  and  `--watch` (or `-w`)
 
 #### Compile
 
