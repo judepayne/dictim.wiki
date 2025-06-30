@@ -65,7 +65,7 @@ Namespace for compiling dictim to d2
 
 Converts dictim elements to a formatted d2 string.
    Validates each element, throws an error if invalid.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L204-L213">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/compile.cljc#L245-L254">Source</a></sub></p>
 
 ## <a name="dictim.d2.compile/opts">`opts`</a><a name="dictim.d2.compile/opts"></a>
 
@@ -101,13 +101,13 @@ Converts a d2 string to its dictim representation.
      :flatten-lists?     if true, flattens lists where every element is a shape
                          with just a key, & no label or attrs.
      :retain-empty-lines?  If true, empty lines are retained in the dictim output.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L270-L393">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L281-L423">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/label-regex">`label-regex`</a><a name="dictim.d2.parse/label-regex"></a>
 
 
 
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L96-L96">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L99-L99">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/num-parses">`num-parses`</a><a name="dictim.d2.parse/num-parses"></a>
 ``` clojure
@@ -116,7 +116,7 @@ Converts a d2 string to its dictim representation.
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L258-L261">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L269-L272">Source</a></sub></p>
 
 ## <a name="dictim.d2.parse/parses-d2">`parses-d2`</a><a name="dictim.d2.parse/parses-d2"></a>
 ``` clojure
@@ -125,7 +125,7 @@ Implementation detail: exposed for testing purposes only
 ```
 
 Implementation detail: exposed for testing purposes only
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L250-L254">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/d2/parse.cljc#L261-L265">Source</a></sub></p>
 
 -----
 # <a name="dictim.dot.compile">dictim.dot.compile</a>
