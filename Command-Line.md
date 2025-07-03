@@ -4,18 +4,23 @@ You can install dictim as a command line tool directly without needing to have d
 ### Installation Instructions
 
 
-#### Homebrew: Mac or Linux
+#### Homebrew (macOS and Linux)
 
 ```bash
-  brew tap judepayne/tap
-  brew install dictim
-  
-  dictim --help
+brew tap judepayne/tap
+brew install dictim
+
+dictim --help
 ```
 
-#### Windows
+#### Scoop (Windows)
 
-Winget - todo
+```cmd
+scoop bucket add scoop-judepayne https://github.com/judepayne/scoop-judepayne
+scoop install dictim
+
+dictim --help
+```
 
 #### Native builds from dictim's github releases page
 
