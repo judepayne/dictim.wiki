@@ -223,27 +223,12 @@ dict -i < system.edn -o system.svg
 
 # Or combine with templates
 dict -g -t corporate.edn < system.json -o styled-system.edn
-
-# Direct graphspec to image (new feature!)
-dict -g -i < system.json -o system.svg
-
-# With template styling
-dict -g -i -t corporate.edn < system.json -o styled-system.svg
 ```
 
 **With watch mode for development:**
 ```bash
 # Watch graphspec and template files
 dict -gw system.json -t corporate.edn -o system.edn
-
-# Watch graphspec and serve images in browser (new feature!)
-dict -giw system.json
-
-# Watch graphspec with templates and serve in browser
-dict -g -i -w system.json -t corporate.edn
-
-# Watch and output to file
-dict -g -i -w system.json -t corporate.edn -o system.svg
 ```
 
 This workflow excels when building dashboards, documentation systems, or any scenario where diagrams are generated from live data sources.
@@ -297,7 +282,6 @@ dict -iw diagram.edn --layout elk --theme 2 --scale 1.5
 | `-iw` | Shorthand for `-i -w` (image and watch) | `-i -w` | `dict -iw data.edn -o output.svg # (the -o can be ommitted)`|
 | `-aw` | Shorthand for `-a -w` (apply template and watch) | `-a -w` | `dict -aw diagram.d2 -t styles.edn -o output.d2` |
 | `-gw` | Shorthand for `-g -w` (graph spec and watch) | `-g -w` | `dict -gw graphspec.json -t styles.edn -o output.edn` |
-| `-giw` | Shorthand for `-g -i -w` (graph spec, image and watch) | `-g -i -w` | `dict -giw graphspec.json -t styles.edn` |
 
 > **Note:** For `-iw`, the `-o` flag can be omitted. When omitted, an SVG file with the same name as the input file will be created.
 
@@ -305,7 +289,7 @@ dict -iw diagram.edn --layout elk --theme 2 --scale 1.5
 
 | Command | Alias | Description | Example |
 |---------|-------|-------------|---------|
-| `--graph` | `-g` | Convert graph spec to dictim (can combine with `-i` for direct image) | `dict -g < graph-spec.json` or `dict -g -i < graph-spec.json -o diagram.svg` |
+| `--graph` | `-g` | Convert graph spec to dictim | `dict -g < graph-spec.json` |
 | `--flatten` | `-f` | Convert to flat dictim syntax | `dict -f < data.edn` |
 | `--build` | `-b` | Build from flat dictim syntax | `dict -b < flat-data.edn` |
 | `--validate` | `-val` | Validate dictim syntax | `dict -val < data.edn` |
@@ -361,23 +345,6 @@ git branch -r | \
   dict -i -o branches.svg
 ```
 
-**Graphspec Pipelines (New Feature):**
-```bash
-# Database schema to graphspec to diagram
-pg_dump --schema-only mydb | \
-  schema-to-graphspec.py | \
-  dict -g -i --layout elk --theme 4 -o schema.svg
-
-# Microservices discovery to live diagram
-kubectl get services -o json | \
-  services-to-graphspec.js | \
-  dict -giw  # Live-updating microservices diagram
-
-# Complex system with templates
-system-inventory.py | \
-  dict -g -i -t infrastructure-template.edn -o system-diagram.svg
-```
-
 ### Combining Multiple Operations
 
 **Parse, modify, and regenerate:**
@@ -406,11 +373,6 @@ done
 dict -cw data.edn -t styles.edn -o output.d2
 # Or using separate flags:
 dict -c -w data.edn -t styles.edn -o output.d2
-
-# Watch graphspec with templates (new feature!)
-dict -giw system.json -t infrastructure.edn
-# Or using separate flags:
-dict -g -i -w system.json -t infrastructure.edn
 ```
 
 **Custom d2 options (image mode):**
@@ -420,13 +382,6 @@ dict -iw architecture.edn \
   --theme 105 \
   --scale 2.0 \
   -d  # Show D2 code in browser for debugging
-
-# Graphspec with custom d2 options (new feature!)
-dict -giw graphspec.json \
-  --layout elk \
-  --theme 4 \
-  --scale 1.5 \
-  -t corporate.edn
 ```
 
 ### Template Development
@@ -581,9 +536,6 @@ dict -c data.edn | d2 --layout elk --theme 4 - output.svg
 6. **Use meaningful filenames** that describe the diagram content
 7. **Test with different layouts** (`dagre`, `elk`, `tala`) to find best fit
 8. **Leverage themes** for professional appearance without custom CSS
-9. **Use graphspec for complex systems** where rich data enables powerful templates
-10. **Use `-g -i` workflow** for direct graphspec to image conversion when you don't need intermediate dictim
-11. **Use `-giw` for live graphspec development** - especially valuable for data-driven diagrams
 
 ### Getting Help
 

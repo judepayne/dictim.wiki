@@ -2,16 +2,16 @@
 
 'dictim syntax' is a data format which is a subset of Clojure's edn data format for specifying a diagram.
 
-'dictim format' a diagram specified in dictim syntax may be specified in either edn or json. They are equivalent.
+'dictim format' - a diagram specified in dictim syntax may be specified in either edn or json. They are equivalent.
 
 ### Overview
 
-The syntax of dictim closely resembles that of d2's text language. It is intended to be easy to read across between the two. dictim is nested format like d2.
+The syntax of dictim closely resembles that of d2's text language. It is intended to be easy to translate between the two. dictim is a nested format like d2.
 It also closely resembles that of graphviz' dot language (which is itself similar to d2). In the specification below, it is called out when a particular feature is d2 only. Dictim's primary target is d2, with dot secondary.
 
 If dictim's nested syntax is not what you require, there are two other options:
 
-- The [dictim.graph library](https://github.com/judepayne/dictim.graph) allows you to specify a diagram as a graph. The graph ddefinition is then converted to dictim syntax.
+- The [dictim.graph library](https://github.com/judepayne/dictim.graph) allows you to specify a diagram as a graph. The graph definition is then converted to dictim syntax.
 
 
 - dictim itself (i.e. this library) has a second syntax, called 'flat dictim' (which is covered at the bottom of this document). Its flat structure makes it easier to manipulate for some use cases, e.g. to break part for storage, than dictim's nested syntax.
@@ -42,16 +42,60 @@ If dictim's nested syntax is not what you require, there are two other options:
 
 ## Dictim Syntax Specification
 
-Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The [d2 tour](https://d2lang.com/tour/intro) explains the strcutre and semantics of the d2 language.
+Dictim is a series of dictim elements - each one closely matching in syntax their d2 equivalent. The [d2 tour](https://d2lang.com/tour/intro) explains the structure and semantics of the d2 language.
 
-A dictim element can be one of six principal types: comments, shapes, connections, containers, attributes and lists.
+### Core Principle
 
-All but attributes are modelled using Clojure vectors - they produce objects in the diagram when dictim is compiled to d2 and converted into an image. Attributes on the other hand are for styling how objects are rendered and are modelled as Clojure maps. Just remember; vectors for objects and maps for styling objects. Every good rule has an exception, and Vars which are d2's variables are modelled in dictim as maps, but may be used to specify both rendering/styling information and data.
+**Vectors for objects, maps for styling** - this is the fundamental pattern in dictim:
 
+- **Vectors** `[...]` represent diagram objects (shapes, connections, containers) that produce visible elements
+- **Maps** `{...}` represent attributes and styling information that control how objects are rendered
+
+### Element Types
+
+A dictim element can be one of six principal types:
+
+1. **Shapes** - Individual diagram elements
+2. **Connections** - Links between elements  
+3. **Containers** - Groups that hold other elements
+4. **Attributes** - Styling and configuration
+5. **Comments** - Documentation and notes
+6. **Lists** - Sequences of elements on one line
+
+**Exception:** Vars (d2's variables) are modelled as maps but may contain both data and styling information.
+
+### Quick Example
+
+Here's a simple dictim diagram showing the core concepts:
+
+````Clojure
+(
+  ;; A shape with styling
+  [:user "User" {:shape "person" :style {:fill "lightblue"}}]
+  
+  ;; A container with nested elements
+  [:system "System" {:style {:fill "lightgray"}}
+    [:api "API Server"]
+    [:database "Database" {:shape "cylinder"}]
+    [:api "->" :database "queries"]]
+  
+  ;; A connection between top-level elements
+  [:user "->" :system "uses"]
+  
+  ;; Top-level styling directive
+  {:direction "right"}
+)
+````
+
+This creates a diagram with:
+- A user shape (styled as person)
+- A system container holding an API server and database
+- Connections showing relationships
+- Right-to-left layout direction
 
 ### Elements
 
-A collection of dictim element is modlled as a Clojure list, `(..elements..)`.
+A collection of dictim elements is modelled as a Clojure list, `(..elements..)`.
 
 This is the only time that a Clojure list is used in the dictim syntax.
 
@@ -164,12 +208,12 @@ personA -- personB: brothers {style.stroke-width: 2}
 
 #### Multiple Connections
 
-Multiple connections are expressed all in one go..
+Multiple connections are expressed all in one go.
 
 Syntax:
 
 ````text
-[<key1> <dir1> <key2> <dir2> <key2> ... <keyN>  <label>(optional) <attribute-map>(optional)]
+[<key1> <dir1> <key2> <dir2> <key3> ... <keyN>  <label>(optional) <attribute-map>(optional)]
 ````
 
 for example:
@@ -190,7 +234,7 @@ Multiple connections have to share the same label and attributes if those are sp
 #### Referencing connections
 
 > [!NOTE]
-> This part of the dictim syntax applies to d2 only
+> This part of the dictim syntax applies to d2 only.
 
 Connection references are a way of referring to a connection that you've already specified, either to style it or null it out.
 
@@ -206,7 +250,7 @@ in d2 becomes
 [:x "->" :y [0] {:style.stroke "red"}]
 ````
 
-where the index `0` would refer to the first occurence of the connection `x -> y` in the d2 text.
+where the index `0` would refer to the first occurrence of the connection `x -> y` in the d2 text.
 
 An index of a connection reference can also be a glob `*` when you wish to refer to all connections.
 
@@ -276,7 +320,7 @@ Containers may nest other containers which may nest ... and so on.
 ### Special Objects
 
 > [!NOTE]
-> This part of the dictim syntax is valid in dot, but has no special meaning
+> This part of the dictim syntax is valid in dot, but has no special meaning.
 
 [d2 docs](https://d2lang.com/tour/text)
 
@@ -296,7 +340,7 @@ are all supported via the dictim equivalent of the relevant d2 syntax.
 
 [d2 docs](https://d2lang.com/tour/style)
 
-We've seen attibutes already; attribute maps can belong to shapes, connections and containers to specify d2 rendering instructions.
+We've seen attributes already; attribute maps can belong to shapes, connections and containers to specify d2 rendering instructions.
 
 They can also appear at the top level, i.e. an attribute map can exist as a top level element.
 
@@ -314,27 +358,25 @@ direction: right
 
 note the lack of brackets in d2 for top level attributes, i.e. those occurring at diagram level.
 
-#### hex colors
+#### Hex Colors
 
-Note that because d2 reserves the special character `#` to indicate the start of a comment, hex colors must be either single or double-quoted. e.g.
+Note that because d2 reserves the special character `#` to indicate the start of a comment, hex colors must be either single or double-quoted.
 
+**This won't work:**
 ````Clojure
-{:style.fill "#bfe6a5"}
+{:style.fill "#bfe6a5"}  ; # treated as comment start
 ````
 
-won't work. Instead do:
-
+**Instead do:**
 ````Clojure
-{:style.fill "'#bfe6a5'"}
+{:style.fill "'#bfe6a5'"}  ; Single quotes around the hex value
 ````
 
-which could be equivalently expressed as a nested version:
-
+**Or equivalently as nested attributes:**
 ````Clojure
 {:style {
-          :fill "'#bfe6a5'"
-	}
-}
+  :fill "'#bfe6a5'"
+}}
 ````
 
 d2's Classes and Vars are also modelled as special maps which resemble an attribute map.
@@ -344,7 +386,7 @@ Please note that in dictim, attributes that exist as standalone elements at the 
 #### Classes
 
 > [!NOTE]
-> This part of the dictim syntax is valid in dot, but has no special meaning
+> This part of the dictim syntax is valid in dot, but has no special meaning.
 
 [d2 docs](https://d2lang.com/tour/classes)
 
@@ -369,7 +411,7 @@ classes: {
 }
 ````
 
-which be represented in dictim as
+which can be represented in dictim as
 
 ````Clojure
 {"classes"
@@ -391,7 +433,7 @@ As per d2, a class definition is later used on a shape, container or edge, for e
 #### Vars
 
 > [!NOTE]
-> This part of the dictim syntax is valid in dot, but has no special meaning
+> This part of the dictim syntax is valid in dot, but has no special meaning.
 
 [d2 docs](https://d2lang.com/tour/vars)
 
@@ -411,9 +453,14 @@ is equivalent to the dictim
 {"vars" {"server-name" "Cat"}}
 ````
 
-Substitutions in dictim are the same as in d2. For example, substituting the above var into a shape's label
+Substitutions in dictim are the same as in d2. For example, substituting the above var into a shape's label:
 
 ````Clojure
+["server2" "${server-name}-2"]
+````
+
+This compiles to:
+````text
 server2: ${server-name}-2
 ````
 
@@ -421,7 +468,7 @@ server2: ${server-name}-2
 #### d2-legend
 
 > [!NOTE]
-> This part of the dictim syntax is valid in dot, but has no special meaning
+> This part of the dictim syntax is valid in dot, but has no special meaning.
 
 [d2-docs](https://d2lang.com/tour/legend)
 
@@ -458,7 +505,7 @@ vars: {
 }
 ````
 
-Legend Content
+#### Legend Content
 
 The d2-legend can contain any combination of:
 
@@ -466,7 +513,7 @@ The d2-legend can contain any combination of:
 - Connections: Show different types of relationships
 - Styled elements: Demonstrate visual patterns used in the diagram
 
-Example with Multiple Element Types
+#### Example with Multiple Element Types
 
 ````clojure
 {"vars"
@@ -483,13 +530,13 @@ Example with Multiple Element Types
 	{"style.stroke" "red", "style.stroke-dash" 3}]]}}
 ````
 
-Key Points
+#### Key Points
 
-1. Location: d2-legend must be placed inside a vars block
-2. Format: Always use [:list ...] to contain the legend elements
-3. Content: Can include shapes, connections, and any other diagram elements
-4. Styling: Legend elements can have their own styling to demonstrate visual patterns
-5. Purpose: Helps viewers understand the meaning of different visual elements in your diagram
+1. **Location:** d2-legend must be placed inside a vars block
+2. **Format:** Always use `[:list ...]` to contain the legend elements
+3. **Content:** Can include shapes, connections, and any other diagram elements
+4. **Styling:** Legend elements can have their own styling to demonstrate visual patterns
+5. **Purpose:** Helps viewers understand the meaning of different visual elements in your diagram
 
 Integration with Main Diagram
 
@@ -497,24 +544,24 @@ The d2-legend is typically used alongside your main diagram content, as in this 
 
 ````clojure
 (
-;; Main diagram
-[["frontend" "Frontend App"]
- ["api" "API Service" {"shape" "hexagon", "style.fill" "green"}]
- ["db" "Database" {"shape" "cylinder"}]
- ["frontend" "->" "api" "requests"]
- ["api" "<->" "db" "queries"]]
+  ;; Main diagram elements
+  ["frontend" "Frontend App"]
+  ["api" "API Service" {"shape" "hexagon", "style.fill" "green"}]
+  ["db" "Database" {"shape" "cylinder"}]
+  ["frontend" "->" "api" "requests"]
+  ["api" "<->" "db" "queries"]
 
-;; Legend explaining the visual patterns
-{"vars"
- {"d2-legend"
-  [:list
-   ["service" {"label" "Healthy Service", "shape" "hexagon", "style.fill" "green"}]
-   ["service" "->" "data" "Data flow"]
-   ["service" "<->" "data" "Bidirectional sync"]]}}
+  ;; Legend explaining the visual patterns
+  {"vars"
+   {"d2-legend"
+    [:list
+     ["service" {"label" "Healthy Service", "shape" "hexagon", "style.fill" "green"}]
+     ["service" "->" "data" "Data flow"]
+     ["service" "<->" "data" "Bidirectional sync"]]}}
 )
+````
 
 This creates a legend that explains what the green hexagons and different arrow types mean in your diagram.
-```
 
 
 ### Directives
@@ -566,56 +613,55 @@ compatibility while providing clearer structure in dictim format.
 
 In d2 comment lines are started with the character `#`.
 
-Dictim mirrors this; a comment is a string that starts with the character `#`;
+Dictim mirrors this; a comment is a string that starts with the character `#`:
 
 ````Clojure
 "# Hans, accused of cheating"
 ````
 
-In d2:
+This compiles to the same in d2:
 
 ````text
-"# Hans, accused of cheating"
+# Hans, accused of cheating
 ````
 
 
 ### Lists
 
-Lists are a second type of container, for a sequence of elements that should all be put on one line separated by semicolons:
+Lists are a special type of container for sequences of elements that should all be put on one line separated by semicolons:
 
 ````Clojure
 [:list [:a-shape "A shape"] [:b-shape "B Shape"]]
 ````
 
-In d2:
+This compiles to:
 
 ````text
-"a-shape: A shape; b-shape: B shape"
+a-shape: A shape; b-shape: B shape
 ````
 
-Lists may not nest other lists.
+**Important notes:**
+- Lists may not nest other lists
+- Only shapes or containers may be put into a list in dictim
+- In d2, putting elements on one line doesn't have special meaning, except inside sequence diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering)
 
+#### Two Types of Lists
 
-In d2, putting elements on one line doesn't have a special meaning, except inside sequence_diagrams where it denotes [the order of the actors](https://d2lang.com/tour/sequence-diagrams#ordering) - hence the need for `[:list <sequence-of-shapes-or-ctrs>]` in dictim. Note that only shapes or containers may be put into a list in dictim.
+**Top-level lists:** Occupy their own line in a d2 text file (shown above).
 
-
-In d2, this is a top level list. i.e. it occupies its own line in a d2 text file.
-
-There are inner lists as well in d2, which are surrounded by square brackets.
-
-We've seen an example of an inner-list already, with this shape, x, that participates in two styling classes
+**Inner lists:** Used within attributes and surrounded by square brackets in d2. For example, a shape that participates in multiple styling classes:
 
 ````Clojure
 {"x.class" [:list "uno" "dos"]}
 ````
 
 > [!NOTE]
-> Inner lists are not allowed in dot
+> Inner lists are not allowed in dot.
 
 
 ### Empty Lines
 
-The goal of this project is to allow for both ways faithful conversion between clojure data structures (e.g. 'dictim') and d2. In d2, to improve readability, you'll often leave empty lines to separate different parts of the file.
+The goal of this project is to allow faithful two-way conversion between Clojure data structures (e.g. 'dictim') and d2. In d2, to improve readability, you'll often leave empty lines to separate different parts of the file.
 
 Empty lines are parsed into dictim as:
 
@@ -623,48 +669,47 @@ Empty lines are parsed into dictim as:
 [:empty-lines 1]
 ````
 
-where the '1' indicates the number of empty lines at this point.
+where the `1` indicates the number of consecutive empty lines at this point.
 
-Whether `empty-lines` are captured during parsing is an option (defaulted to not). Please see the parsing page for details.
-
-
-
-### Reserved d2 keywords
-
-Something to watch out for!
-
-d2 has a number of reserved keywords for use only in attributes which are worth avoiding when you name the keys in shapes and containers.
-
-The list of reserved keywords:
-
-'shape' 'label' 'source-arrowhead' 'target-arrowhead' 
-'near' 'icon' 'width' 'height' 'constraint' 'direction'
-'tooltip' 'style' 'class' 'grid-rows' 'grid-columns'
-'link' 'level' 'src' 'dst'
-
-and sub-keys of style....
-
-'opacity' 'fill' 'stroke' 'stroke-width' 
-'stroke-dash' 'border-radius' 'font-color' 'shadow' 
-'multiple' '3d' 'animated' 'link' 'filled' 'fill-pattern'
-'underline' 'double-border' 'bold' 'italic' 'animated'
-'text-transform'
-
-For details of what these all do, please see the d2 [tour] (https://d2lang.com/tour/intro) of the d2 language.
+**Note:** Whether `empty-lines` are captured during parsing is optional (defaulted to false). Please see the parsing page for details.
 
 
-and don't forget the dictim reserved keywords:
 
-`:list` and `:empty-lines`
+### Reserved D2 Keywords
 
-keywords cannot be used in your shapes, connections and containers.
+⚠️ **Important:** d2 has a number of reserved keywords for use only in attributes which should be avoided when naming keys in shapes and containers.
 
-For dot, Dictim does not currently check against Graphviz' reserved attribute keywords during compilation.
+#### D2 Reserved Keywords
+
+**General attributes:**
+- `shape` `label` `source-arrowhead` `target-arrowhead`
+- `near` `icon` `width` `height` `constraint` `direction`
+- `tooltip` `style` `class` `grid-rows` `grid-columns`
+- `link` `level` `src` `dst`
+
+**Style sub-keys:**
+- `opacity` `fill` `stroke` `stroke-width`
+- `stroke-dash` `border-radius` `font-color` `shadow`
+- `multiple` `3d` `animated` `link` `filled` `fill-pattern`
+- `underline` `double-border` `bold` `italic` `text-transform`
+
+For details of what these all do, please see the d2 [tour](https://d2lang.com/tour/intro).
+
+#### Dictim Reserved Keywords
+
+**Dictim-specific keywords:**
+- `:list` and `:empty-lines`
+
+These keywords cannot be used in your shapes, connections and containers.
+
+#### Note for Dot Users
+
+For dot output, Dictim does not currently check against Graphviz' reserved attribute keywords during compilation.
 
 
 ### Types
 
-Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats , booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
+Dictim is quite flexible with types. Element keys can be keywords or strings. In attr maps, the values can be integers, floats, booleans or strings. Non-string types will be converted to strings during compilation. Values in attr maps will be converted back to the primitive type during parsing, and there are the optional `key-fn` and `label-fn` functions in parsing that can be used to convert the type or format of keys and labels.
 
 
 ### In Depth
@@ -673,8 +718,7 @@ Dictim is quite flexible with types. Element keys can be keywords or strings. In
 #### Globs
 
 > [!NOTE]
-> Globs/asterisks and ampersands are not valid syntax in shape, container, connection keys in the dot language.
-> In labels, they are fine.
+> Globs/asterisks and ampersands are not valid syntax in shape, container, connection keys in the dot language. In labels, they are fine.
 
 
 [d2 documentation](https://d2lang.com/tour/globs)
@@ -728,7 +772,10 @@ This compiles to:
 Connection source and destination attributes can be prefixed:
 
 ````clojure
+;; Apply to connections from external-api
 {:&src "external-api"}
+
+;; Exclude connections to internal-db
 {:!&dst "internal-db"}
 ````
 
@@ -739,7 +786,9 @@ These compile to:
 !&dst: internal-db
 ````
 
-The `&` prefix applies the attribute, while `!&` excludes or negates it.
+**Prefix meanings:**
+- `&` prefix: **Apply** the attribute/filter
+- `!&` prefix: **Exclude** or negate the attribute/filter
 
 
 #### Imports
@@ -767,15 +816,41 @@ This compiles to:
 ````
 
 
-#### Layers, scenarios and steps
+#### Layers, Scenarios and Steps
 
-Layers, scenarios and steps are modelled in dictim as normal containers whose key is either `layers`, `scenarios` or `steps`
+Layers, scenarios and steps are modelled in dictim as normal containers whose key is either `layers`, `scenarios` or `steps`.
+
+**Examples:**
+
+````clojure
+;; Layers for different views
+[:layers
+  [:base
+    [:user "User"]
+    [:system "System"]]
+  [:detailed
+    [:user "User" {:shape "person"}]
+    [:system "System" {:style {:fill "lightblue"}}]]]
+
+;; Scenarios for different use cases
+[:scenarios
+  [:happy-path
+    [:user "->" :system "login"]]
+  [:error-case
+    [:user "->" :system "invalid login" {:style {:stroke "red"}}]]]
+
+;; Steps for sequential processes
+[:steps
+  [:step1 "User enters credentials"]
+  [:step2 "System validates"]
+  [:step3 "Access granted"]]
+````
 
 
 
 ### Gotchas
 
-d2 is a text format so can be a bit looser in it's syntax than a data format. There are a small number of gotchas to be aware of.
+d2 is a text format so can be a bit looser in its syntax than a data format. There are a small number of gotchas to be aware of.
 
 #### Composites: Shape or attribute?
 
@@ -797,7 +872,7 @@ However the d2
 *Shape.style.fill: red
 ````
 
-would not produce a shape in the diagram. It's *purpose* is to style and the dictim equivalent is:
+would not produce a shape in the diagram. Its *purpose* is to style and the dictim equivalent is:
 
 ````Clojure
 {"*Shape.style.fill" "red"}
@@ -805,12 +880,42 @@ would not produce a shape in the diagram. It's *purpose* is to style and the dic
 
 i.e. it's an attribute.
 
+## Summary
 
-## Json Format
+Dictim provides a structured, data-driven approach to creating diagrams by representing D2 syntax as Clojure data structures. The key principles to remember:
 
-dictim is made from plain Clojure data structures; vectors and maps which have their json equivalents as arrays and objects. Edn dictim and Json dictim therefore look very close and have the same syntax; only the format is different.
+### Core Patterns
+- **Vectors** `[...]` for diagram objects (shapes, connections, containers)
+- **Maps** `{...}` for styling and attributes
+- **Lists** `(...)` for collections of elements
 
-For example, the dictim to describe a shape and a container:
+### Element Structure
+- **Shapes**: `[key label? attrs?]`
+- **Connections**: `[key1 direction key2 label? attrs?]`
+- **Containers**: `[key label? attrs? ...nested-elements]`
+- **Attributes**: `{key value}` or `{key {nested-key value}}`
+
+### Special Features
+- **Comments**: Strings starting with `#`
+- **Lists**: `[:list element1 element2 ...]`
+- **Vars**: `{"vars" {var-name var-value}}`
+- **Classes**: `{"classes" {class-name class-definition}}`
+- **Connection references**: `[key1 dir key2 [index] attrs?]`
+
+### Best Practices
+- Use meaningful keys for shapes and containers
+- Avoid D2 reserved keywords in element names
+- Quote hex colors: `"'#ff0000'"` 
+- Use dot notation for nested elements: `"container.element"`
+- Remember that dictim ↔ D2 conversion preserves semantics, not formatting
+
+---
+
+## JSON Format
+
+dictim is made from plain Clojure data structures; vectors and maps which have their JSON equivalents as arrays and objects. EDN dictim and JSON dictim therefore look very close and have the same syntax; only the format is different.
+
+For example, the dictim to describe a container with shapes and connections:
 
 ````Clojure
 [:family1 "The Jones'" {:style {:fill "red"}}
@@ -819,37 +924,32 @@ For example, the dictim to describe a shape and a container:
   [:personA "--" :personB "brothers"]]
 ````
 
-in json becomes
+in JSON becomes:
 
-````text
+````json
 [
+  "family1",
+  "The Jones'",
+  {
+    "style": {
+      "fill": "red"
+    }
+  },
   [
-    "aShape"
-  ]
+    "personA",
+    "Henrick"
+  ],
   [
-    "family1",
-    "The Jones'",
-    {
-      "style": {
-	"fill": "red"
-      }
-    },
-    [
-      "personA",
-      "Henrick"
-    ],
-    [
-      "personB",
-      "Michael"
-    ],
-    [
-      "personA",
-      "--",
-      "personB",
-      "brothers"
-    ]
+    "personB",
+    "Michael"
+  ],
+  [
+    "personA",
+    "--",
+    "personB",
+    "brothers"
   ]
 ]
 ````
 
-The Utilities page details how to convert to/ from json.
+The Utilities page details how to convert to/ from JSON.
