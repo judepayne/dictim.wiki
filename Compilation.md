@@ -1,3 +1,4 @@
+## Clojure Library Usage
 
 The `dictim.compile` namespace exposes one public function, `d2` which will convert dictim syntax to a d2 string.
 

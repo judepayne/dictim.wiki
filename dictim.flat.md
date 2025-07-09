@@ -1,5 +1,6 @@
 # dictim.flat
 
+## Clojure Library Usage
 
 dictim.flat syntax is unnested; a collection of maps where each map represents a dictim element. The order in which elements occur is unimportant. There is no requirement for example for a container element to occur before the elements it contains.
 

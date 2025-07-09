@@ -1,3 +1,4 @@
+## Clojure Library Usage
 
 The `dictim.parse` namespace exposes one public function `dictim` for converting a d2 string to dictim syntax.
 

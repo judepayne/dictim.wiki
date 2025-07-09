@@ -17,3 +17,5 @@ Pages:
 ### [Command Line Tool](https://github.com/judepayne/dictim/wiki/Command-Line)
 
 ### [Templates](https://github.com/judepayne/dictim/wiki/Template)
+
+### [Graphspecs](https://github.com/judepayne/dictim/wiki/Graphspec)
