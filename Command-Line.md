@@ -46,7 +46,7 @@ sudo mv dict-linux-arm64 /usr/local/bin/dict
 **Prerequisites:** Install [babashka](https://babashka.org) and [bbin](https://github.com/babashka/bbin)
 
 ```bash
-bbin install https://github.com/judepayne/dictim/releases/latest/download/dictim.jar
+bbin install https://github.com/judepayne/dictim/releases/latest/download/dict.jar
 dict -h
 ```
 

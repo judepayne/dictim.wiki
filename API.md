@@ -20,6 +20,25 @@
 -  [`dictim.json`](#dictim.json)  - Namespace for converting dictim to/ from json.
     -  [`from-json`](#dictim.json/from-json) - Desrializes the json to dictim.
     -  [`to-json`](#dictim.json/to-json) - Serializes the dictim to json.
+-  [`dictim.spec`](#dictim.spec)  - Namespace for validating dictim templates and graphspecs.
+    -  [`container->data`](#dictim.spec/container->data)
+    -  [`container->parent`](#dictim.spec/container->parent)
+    -  [`directives`](#dictim.spec/directives)
+    -  [`edge`](#dictim.spec/edge)
+    -  [`graph-spec`](#dictim.spec/graph-spec)
+    -  [`keys-to-keywordize`](#dictim.spec/keys-to-keywordize)
+    -  [`keywordize-select-keys`](#dictim.spec/keywordize-select-keys)
+    -  [`kstr`](#dictim.spec/kstr)
+    -  [`node`](#dictim.spec/node)
+    -  [`node->container`](#dictim.spec/node->container)
+    -  [`node->key`](#dictim.spec/node->key)
+    -  [`normalize`](#dictim.spec/normalize) - keywordizes selected keys to make spec definition simpler.
+    -  [`template-spec`](#dictim.spec/template-spec)
+    -  [`test-clauses`](#dictim.spec/test-clauses)
+    -  [`validate-d2-attrs`](#dictim.spec/validate-d2-attrs) - validates d2 attrs.
+    -  [`validate-graphspec`](#dictim.spec/validate-graphspec) - Validates a graphspec.
+    -  [`validate-template`](#dictim.spec/validate-template) - Validates a template.
+    -  [`vals-to-vector`](#dictim.spec/vals-to-vector)
 -  [`dictim.template`](#dictim.template)  - Namespace for handling dictim templates.
     -  [`apply-template`](#dictim.template/apply-template) - Walks the supplied dictim edn and decorates with attrs and top level directives.
     -  [`apply-templates`](#dictim.template/apply-templates) - Merges multiple templates into the supplied dictim, with merge? true.
@@ -211,7 +230,7 @@ Formats a json string. :tab is the width of one indentation step.
 ## <a name="dictim.graphspec/graph-spec->dictim">`graph-spec->dictim`</a><a name="dictim.graphspec/graph-spec->dictim"></a>
 ``` clojure
 
-(graph-spec->dictim spec & {:keys [validate?], :or {validate? true}})
+(graph-spec->dictim spec & {:keys [validate? output-format], :or {validate? true, output-format :d2}})
 ```
 
 A higher level data api for producing dictim which models the data as a graph.
@@ -232,7 +251,14 @@ A higher level data api for producing dictim which models the data as a graph.
      :template a default dictim template to be applied to the dictim (i.e. after
        node-template, edge-template & container-template have been applied *during*
        the formation of the dictim). attributes set by those templates are not
-       overridden by the application of :template
+       overridden by the application of :template. A template applied to the resultant
+       dicitm is a very different beast to applied as a node-template or edge-template
+       since it no longer has the full data descriptions in nodes and edges available
+       to it. A template therefore might look like this:
+       :template [["and" ["=" "element-type" "shape"]
+                           ["matches" "label" "S.+"]]
+                 {:class "lemony"}]
+       quite is quite different to the below :node-template example
 
    This function makes no assumptions about whether the of the diagram spec are strings
    or keywords (both work). Similarly keywords and strings both work in specifying the
@@ -262,7 +288,7 @@ A higher level data api for producing dictim which models the data as a graph.
    All nodes, edges and containers (specified by :container->data) are arbitrary (nested) maps.
    The key names: 'key' 'label' 'attrs' 'children' 'keys' & 'element-type' must be avoided
    as they are reserved for dictim elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L156-L247">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L54-L147">Source</a></sub></p>
 
 -----
 # <a name="dictim.json">dictim.json</a>
@@ -292,6 +318,138 @@ Serializes the dictim to json.
 <p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/json.cljc#L11-L16">Source</a></sub></p>
 
 -----
+# <a name="dictim.spec">dictim.spec</a>
+
+
+Namespace for validating dictim templates and graphspecs.
+
+
+
+
+## <a name="dictim.spec/container->data">`container->data`</a><a name="dictim.spec/container->data"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L116-L116">Source</a></sub></p>
+
+## <a name="dictim.spec/container->parent">`container->parent`</a><a name="dictim.spec/container->parent"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L114-L114">Source</a></sub></p>
+
+## <a name="dictim.spec/directives">`directives`</a><a name="dictim.spec/directives"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L118-L120">Source</a></sub></p>
+
+## <a name="dictim.spec/edge">`edge`</a><a name="dictim.spec/edge"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L66-L72">Source</a></sub></p>
+
+## <a name="dictim.spec/graph-spec">`graph-spec`</a><a name="dictim.spec/graph-spec"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L142-L142">Source</a></sub></p>
+
+## <a name="dictim.spec/keys-to-keywordize">`keys-to-keywordize`</a><a name="dictim.spec/keys-to-keywordize"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L18-L20">Source</a></sub></p>
+
+## <a name="dictim.spec/keywordize-select-keys">`keywordize-select-keys`</a><a name="dictim.spec/keywordize-select-keys"></a>
+``` clojure
+
+(keywordize-select-keys m keys-to-keywordize)
+```
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L24-L45">Source</a></sub></p>
+
+## <a name="dictim.spec/kstr">`kstr`</a><a name="dictim.spec/kstr"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L60-L60">Source</a></sub></p>
+
+## <a name="dictim.spec/node">`node`</a><a name="dictim.spec/node"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L64-L64">Source</a></sub></p>
+
+## <a name="dictim.spec/node->container">`node->container`</a><a name="dictim.spec/node->container"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L112-L112">Source</a></sub></p>
+
+## <a name="dictim.spec/node->key">`node->key`</a><a name="dictim.spec/node->key"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L62-L62">Source</a></sub></p>
+
+## <a name="dictim.spec/normalize">`normalize`</a><a name="dictim.spec/normalize"></a>
+``` clojure
+
+(normalize graph-spec)
+```
+
+keywordizes selected keys to make spec definition simpler
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L48-L51">Source</a></sub></p>
+
+## <a name="dictim.spec/template-spec">`template-spec`</a><a name="dictim.spec/template-spec"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L145-L145">Source</a></sub></p>
+
+## <a name="dictim.spec/test-clauses">`test-clauses`</a><a name="dictim.spec/test-clauses"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L108-L110">Source</a></sub></p>
+
+## <a name="dictim.spec/validate-d2-attrs">`validate-d2-attrs`</a><a name="dictim.spec/validate-d2-attrs"></a>
+``` clojure
+
+(validate-d2-attrs attrs)
+```
+
+validates d2 attrs
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L54-L57">Source</a></sub></p>
+
+## <a name="dictim.spec/validate-graphspec">`validate-graphspec`</a><a name="dictim.spec/validate-graphspec"></a>
+``` clojure
+
+(validate-graphspec spec output-format)
+```
+
+Validates a graphspec. Returns either true or throws an exception with a 
+   meaingful error messaage of validation errors.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L178-L187">Source</a></sub></p>
+
+## <a name="dictim.spec/validate-template">`validate-template`</a><a name="dictim.spec/validate-template"></a>
+``` clojure
+
+(validate-template template output-format)
+```
+
+Validates a template. Returns either true of throws an exception with a
+   meaingful error message of validation errors.
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L190-L198">Source</a></sub></p>
+
+## <a name="dictim.spec/vals-to-vector">`vals-to-vector`</a><a name="dictim.spec/vals-to-vector"></a>
+
+
+
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/spec.cljc#L22-L22">Source</a></sub></p>
+
+-----
 # <a name="dictim.template">dictim.template</a>
 
 
@@ -305,8 +463,8 @@ Namespace for handling dictim templates
 
 (apply-template
  dict
- {:keys [template directives merge? new-priority? all-matching-clauses?],
-  :or {merge? false, new-priority? true, all-matching-clauses? false}})
+ {:keys [template directives merge? new-priority? all-matching-clauses? validate? output-format],
+  :or {merge? false, new-priority? true, all-matching-clauses? false, validate? true, output-format :d2}})
 ```
 
 Walks the supplied dictim edn and decorates with attrs and top level directives.
@@ -337,7 +495,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them
    if merge? is true, otherwise they will be overwritten.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L59-L121">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L60-L126">Source</a></sub></p>
 
 ## <a name="dictim.template/apply-templates">`apply-templates`</a><a name="dictim.template/apply-templates"></a>
 ``` clojure
@@ -346,14 +504,14 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
 ```
 
 Merges multiple templates into the supplied dictim, with merge? true.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L124-L131">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L129-L136">Source</a></sub></p>
 
 ## <a name="dictim.template/deep-merge">`deep-merge`</a><a name="dictim.template/deep-merge"></a>
 ``` clojure
 
 (deep-merge v & vs)
 ```
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L39-L46">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L40-L47">Source</a></sub></p>
 
 ## <a name="dictim.template/postwalk-dictim">`postwalk-dictim`</a><a name="dictim.template/postwalk-dictim"></a>
 ``` clojure
@@ -362,7 +520,7 @@ Merges multiple templates into the supplied dictim, with merge? true.
 ```
 
 Similar to clojure.walk/postwalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L27-L30">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L28-L31">Source</a></sub></p>
 
 ## <a name="dictim.template/prewalk-dictim">`prewalk-dictim`</a><a name="dictim.template/prewalk-dictim"></a>
 ``` clojure
@@ -371,7 +529,7 @@ Similar to clojure.walk/postwalk but for dictim.
 ```
 
 Similar to clojure.walk/prewalk but for dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L33-L36">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L34-L37">Source</a></sub></p>
 
 ## <a name="dictim.template/remove-attrs">`remove-attrs`</a><a name="dictim.template/remove-attrs"></a>
 ``` clojure
@@ -382,7 +540,7 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L134-L152">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L139-L157">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
@@ -392,7 +550,7 @@ removes all maps from the nested form. i.e. attrs and directives.
 
 Similar to clojure.walk/walk but refined for dictim. Only walks into
    children of elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L15-L24">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L16-L25">Source</a></sub></p>
 
 -----
 # <a name="dictim.tests">dictim.tests</a>
@@ -476,7 +634,7 @@ Sets the attrs of a dictim element
 ```
 
 Checks that that elem conforms to the tests.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L285-L289">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L301-L305">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn">`test-fn`</a><a name="dictim.tests/test-fn"></a>
 ``` clojure
@@ -489,7 +647,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated with the first true test. Either `:else` or `"else"`
    can be used in the second last position to create a catch all clause in the
    function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L317-L326">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L333-L342">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn-merge">`test-fn-merge`</a><a name="dictim.tests/test-fn-merge"></a>
 ``` clojure
@@ -502,7 +660,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated by merging the values of all true test.
    Either `:else` or `"else"` can be used in the second last position to
    create a catch all clause in the function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L329-L338">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L345-L354">Source</a></sub></p>
 
 ## <a name="dictim.tests/valid-test?">`valid-test?`</a><a name="dictim.tests/valid-test?"></a>
 ``` clojure
@@ -515,7 +673,7 @@ Returns true if a data-form test is valid. A test may be simple, i.e. in the for
    or use the "and" "or" keywords to arbitrarily nest simple tests. e.g.
    ["and" ["=" "element-type" "shape"]
              ["or" ["=" "key" "app14181"] ["=" "key" "app14027"]]]
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L194-L201">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L193-L200">Source</a></sub></p>
 
 -----
 # <a name="dictim.walk">dictim.walk</a>
