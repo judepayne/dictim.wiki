@@ -291,6 +291,52 @@ Graphspec templates are more powerful than basic dictim templates because they o
 }
 ````
 
+#### Default Styling with Catch-All Tests
+
+When working with dynamic data, you may encounter values that don't match your specific conditions. Use catch-all tests (`:else`, `"else"`, or `"_"`) to provide default styling:
+
+````json
+{
+  "node-template": [
+    ["=", "status", "healthy"], {"style.fill": "lightgreen"},
+    ["=", "status", "warning"], {"style.fill": "yellow"},
+    ["=", "status", "error"], {"style.fill": "red"},
+    "else", {"style.fill": "lightgray", "style.opacity": "0.8"}
+  ]
+}
+````
+
+**Why this matters in graphspecs:**
+
+In data-driven scenarios, your source data may include:
+- New status values not yet in your template
+- Missing or null fields
+- Evolving data schemas
+
+A catch-all ensures these elements still receive styling rather than being left unstyled.
+
+**Advanced pattern - type-based defaults:**
+
+````json
+{
+  "node-template": [
+    ["=", "type", "microservice"], {"shape": "rectangle", "style.fill": "lightblue"},
+    ["=", "type", "database"], {"shape": "cylinder", "style.fill": "lightyellow"},
+    ["=", "type", "cache"], {"shape": "diamond", "style.fill": "orange"},
+    ["=", "type", "queue"], {"shape": "queue", "style.fill": "purple"},
+    ":else", {"shape": "circle", "style.fill": "lightgray"}
+  ],
+  "edge-template": [
+    ["=", "protocol", "https"], {"style.stroke": "green", "style.stroke-width": "2"},
+    ["=", "protocol", "http"], {"style.stroke": "blue"},
+    ["=", "protocol", "tcp"], {"style.stroke": "purple"},
+    "else", {"style.stroke": "gray", "style.stroke-dash": "3"}
+  ]
+}
+````
+
+**Note:** You can use `:else` (keyword), `"else"` (string), or `"_"` (underscore) interchangeably. The keyword `:else` and string `"else"` are recommended for clarity.
+
 ## Container Hierarchies
 
 Graphspecs support sophisticated hierarchical organization:

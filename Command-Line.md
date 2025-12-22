@@ -204,8 +204,8 @@ Graphspecs are particularly valuable when you're generating diagrams programmati
   "node->key": "id",
   "node->container": "dept",
   "node-template": [
-    [">", "cost", 10000], {"style.fill": "'red'"},
-    ["=", "dept", "Engineering"], {"style.fill": "'blue'"}
+    [">", "cost", 10000], {"style.fill": "red"},
+    ["=", "dept", "Engineering"], {"style.fill": "blue"}
   ],
   "edge-template": [
     ["=", "frequency", "high"], {"style.stroke-width": "3"}

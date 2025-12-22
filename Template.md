@@ -153,6 +153,58 @@ Use `"and"` and `"or"` for sophisticated conditions:
 | `"doesnt-contain"` | `["doesnt-contain" "attrs" {"deprecated" "true"}]` | Absence from collection/map |
 | `"matches"` | `["matches" "label" ".*API$"]` | Regular expression matching |
 
+### Catch-All Tests (Always Succeeds)
+
+You can create a test that always succeeds to provide default/fallback styling for elements that don't match any other conditions. This is useful for ensuring all elements receive at least some base styling.
+
+**Three equivalent ways to specify an always-succeeding test:**
+
+````clojure
+;; Using keyword :else (recommended)
+[["=" "status" "healthy"] {:style.fill "green"}
+ ["=" "status" "warning"] {:style.fill "yellow"}
+ ["=" "status" "error"] {:style.fill "red"}
+ :else {:style.fill "gray"}]  ; Default for any other status
+
+;; Using string "else" (also recommended)
+[["=" "type" "microservice"] {:shape "rectangle"}
+ ["=" "type" "database"] {:shape "cylinder"}
+ "else" {:shape "circle"}]  ; Default shape
+
+;; Using underscore "_" (alternative)
+[["contains" "attrs" {"priority" "high"}] {:style.border "3px solid red"}
+ ["contains" "attrs" {"priority" "medium"}] {:style.border "2px solid orange"}
+ "_" {:style.border "1px solid gray"}]  ; Default border
+````
+
+**Best Practices:**
+
+1. **Placement**: Always place the catch-all test **last** in your template sequence, since templates evaluate in order and stop at the first match
+2. **Recommended syntax**: Use `:else` (keyword) or `"else"` (string) for clarity; avoid `"_"` unless you prefer brevity
+3. **Use case**: Ensures consistent styling across all elements, even when new data values are introduced
+4. **Debugging**: Temporarily use a catch-all with distinctive styling (e.g., bright pink) to identify elements not matching your other conditions
+
+**Complete Example:**
+
+````clojure
+(def deployment-template
+  [;; Specific environment styling
+   ["contains" "attrs" {"env" "production"}]
+   {:style.fill "red" :style.border "3px solid darkred"}
+
+   ["contains" "attrs" {"env" "staging"}]
+   {:style.fill "orange" :style.border "2px solid darkorange"}
+
+   ["contains" "attrs" {"env" "development"}]
+   {:style.fill "lightgreen" :style.border "1px solid green"}
+
+   ;; Catch-all for any other environment (testing, demo, etc.)
+   "else"
+   {:style.fill "gray" :style.border "1px solid darkgray" :style.opacity "0.7"}])
+````
+
+This pattern is especially valuable in graphspecs where node/edge data may have unexpected or evolving values.
+
 ## Advanced Template Patterns
 
 ### Hierarchical Styling
