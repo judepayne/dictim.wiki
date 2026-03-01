@@ -52,6 +52,25 @@ dict -h
 
 > **Note:** If `dict` command is not found, add `~/.local/bin` to your PATH
 
+## Passing Data to dict
+
+`dict` accepts input data in two ways:
+
+**Inline** — pass data directly as a quoted string argument:
+```bash
+dict -i '["app" "Web App"]["db" "Database"]["app" "->" "db" "queries"]'
+```
+
+**From a file** — use stdin redirection with `<`:
+```bash
+dict -i < mydata.edn
+dict -g < graphspec.json
+```
+
+> **Important:** Passing a filename directly *without* `<` will not read the file — the filename string itself will be treated as data and you will see an error. Always use `<` to redirect file contents into `dict`.
+>
+> **Exception:** Watch mode flags (`-iw`, `-cw`, `-gw`, etc.) and the `--template`/`-t` flag do take filenames directly — they are the only cases where a file path is passed as an argument rather than via stdin.
+
 ## Quick Start
 
 ### Your First Diagram
@@ -67,7 +86,7 @@ echo '["user" "User" {"shape" "person"}]
       ["system" "System"] 
       ["user" "->" "system" "interacts"]' > simple.edn
 
-dict -i simple.edn -o simple.svg
+dict -i < simple.edn -o simple.svg
 ```
 
 **Live development:**
@@ -133,10 +152,10 @@ api -> database: SQL
 **Convert to structured data:**
 ```bash
 # To EDN format
-dict -p existing.d2 > structured.edn
+dict -p < existing.d2 > structured.edn
 
 # To pretty JSON
-dict -p -j -m existing.d2 > structured.json
+dict -p -j -m < existing.d2 > structured.json
 ```
 
 **Result: structured.edn**
@@ -171,7 +190,7 @@ Apply consistent styling across multiple diagrams:
 dict -i -t corporate.edn < system-data.json -o branded.svg
 
 # Or apply to existing D2
-dict -a -t corporate.edn existing.d2 | d2 - styled.svg
+dict -a -t corporate.edn < existing.d2 | d2 - styled.svg
 ```
 
 ### Working with Graphspecs
@@ -350,7 +369,7 @@ git branch -r | \
 **Parse, modify, and regenerate:**
 ```bash
 # Parse existing D2
-dict -p existing.d2 > data.edn
+dict -p < existing.d2 > data.edn
 
 # Edit data.edn programmatically or manually
 
@@ -361,7 +380,7 @@ dict -i -t corporate.edn < data.edn -o updated.svg
 **Batch processing:**
 ```bash
 for file in diagrams/*.d2; do
-  dict -a -t standard.edn "$file" | d2 - "output/$(basename "$file" .d2).svg"
+  dict -a -t standard.edn < "$file" | d2 - "output/$(basename "$file" .d2).svg"
 done
 ```
 
@@ -402,7 +421,7 @@ dict -iw styled.d2
 **EDN to JSON workflow:**
 ```bash
 # Convert EDN to JSON for sharing
-dict -p -j -m data.edn > data.json
+dict -p -j -m < data.edn > data.json
 
 # Validate converted data
 dict -val < data.json
@@ -411,7 +430,7 @@ dict -val < data.json
 **Clean up parsed D2:**
 ```bash
 # Remove styling to get clean structure
-dict -p -r -k styled-diagram.d2 > clean-structure.edn
+dict -p -r -k < styled-diagram.d2 > clean-structure.edn
 ```
 
 ### Integration Examples
@@ -432,7 +451,7 @@ dict -p -r -k styled-diagram.d2 > clean-structure.edn
   "scripts": {
     "docs:diagrams": "dict -i -t styles.edn < architecture.json -o docs/arch.svg",
     "docs:watch": "dict -iw architecture.edn",
-    "docs:validate": "dict -val *.edn"
+    "docs:validate": "for f in *.edn; do dict -val < \"$f\"; done"
   }
 }
 ```
@@ -453,7 +472,7 @@ dict -i --scale 1.5 < dense-diagram.edn -o readable.svg
 **Batch processing:**
 ```bash
 # Process multiple files efficiently
-find . -name "*.edn" -exec dict -i < {} -o {}.svg \;
+for f in diagrams/*.edn; do dict -i < "$f" -o "${f%.edn}.svg"; done
 ```
 
 ### Common Issues
@@ -488,7 +507,7 @@ dict -i -t ./templates/styles.edn < data.json -o output.svg
 dict -val < data.edn
 
 # Parse and reformat to check structure
-dict -p -j -m diagram.d2
+dict -p -j -m < diagram.d2
 ```
 
 **Validation errors:**
@@ -511,7 +530,7 @@ dict -val < data.edn
 dict -iw -d -t styles.edn data.edn
 
 # Apply template and check D2 output
-dict -a -t styles.edn data.edn
+dict -a -t styles.edn < data.edn
 ```
 
 **D2 integration issues:**
@@ -523,12 +542,12 @@ which d2
 echo "a -> b" | d2 - test.svg
 
 # Use dict with explicit d2 options
-dict -c data.edn | d2 --layout elk --theme 4 - output.svg
+dict -c < data.edn | d2 --layout elk --theme 4 - output.svg
 ```
 
 ### Best Practices
 
-1. **Use files over command-line strings** for complex data
+1. **Use files over command-line strings** for complex data — remember to use `<` for stdin redirection, e.g. `dict -c < data.edn`
 2. **Validate data** before processing: `dict -val < data.edn`
 3. **Use watch mode** for iterative development: `dict -iw data.edn`
 4. **Combine with templates** for consistent styling across projects

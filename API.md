@@ -42,7 +42,6 @@
 -  [`dictim.template`](#dictim.template)  - Namespace for handling dictim templates.
     -  [`apply-template`](#dictim.template/apply-template) - Walks the supplied dictim edn and decorates with attrs and top level directives.
     -  [`apply-templates`](#dictim.template/apply-templates) - Merges multiple templates into the supplied dictim, with merge? true.
-    -  [`deep-merge`](#dictim.template/deep-merge)
     -  [`postwalk-dictim`](#dictim.template/postwalk-dictim) - Similar to clojure.walk/postwalk but for dictim.
     -  [`prewalk-dictim`](#dictim.template/prewalk-dictim) - Similar to clojure.walk/prewalk but for dictim.
     -  [`remove-attrs`](#dictim.template/remove-attrs) - removes all maps from the nested form.
@@ -245,6 +244,7 @@ A higher level data api for producing dictim which models the data as a graph.
      :container->attrs a map of the container (name) to a map of (e.g. d2) attributes *or*
      :container-template see below *and*
      :container->data a map of the container (name) to a map of data representing it.
+     (if both container->attrs and container-template/container->data are present, container->attrs wins)
      :node->container a key applied to each node to determine which container it is in
      :container->parent a map with containers mapped to their parent containers.
      :directives a map of dictim directives to be added to the dictim
@@ -288,7 +288,7 @@ A higher level data api for producing dictim which models the data as a graph.
    All nodes, edges and containers (specified by :container->data) are arbitrary (nested) maps.
    The key names: 'key' 'label' 'attrs' 'children' 'keys' & 'element-type' must be avoided
    as they are reserved for dictim elements.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L54-L147">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/graphspec.clj#L54-L148">Source</a></sub></p>
 
 -----
 # <a name="dictim.json">dictim.json</a>
@@ -495,7 +495,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
    directives is a map of attrs to be added at the top level e.g. `{"classes"...}`
    If there are directives in the original dict, the new directives will be merge over them
    if merge? is true, otherwise they will be overwritten.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L60-L126">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L50-L116">Source</a></sub></p>
 
 ## <a name="dictim.template/apply-templates">`apply-templates`</a><a name="dictim.template/apply-templates"></a>
 ``` clojure
@@ -504,14 +504,7 @@ Walks the supplied dictim edn and decorates with attrs and top level directives.
 ```
 
 Merges multiple templates into the supplied dictim, with merge? true.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L129-L136">Source</a></sub></p>
-
-## <a name="dictim.template/deep-merge">`deep-merge`</a><a name="dictim.template/deep-merge"></a>
-``` clojure
-
-(deep-merge v & vs)
-```
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L40-L47">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L119-L126">Source</a></sub></p>
 
 ## <a name="dictim.template/postwalk-dictim">`postwalk-dictim`</a><a name="dictim.template/postwalk-dictim"></a>
 ``` clojure
@@ -540,7 +533,7 @@ Similar to clojure.walk/prewalk but for dictim.
 removes all maps from the nested form. i.e. attrs and directives.
    If retain-vars? is true, :vars/"vars" attributes will be retained in the dictim,
    since vars can be part of the 'data side' of a piece of dictim.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L139-L157">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/template.cljc#L129-L147">Source</a></sub></p>
 
 ## <a name="dictim.template/walk-dictim">`walk-dictim`</a><a name="dictim.template/walk-dictim"></a>
 ``` clojure
@@ -634,7 +627,7 @@ Sets the attrs of a dictim element
 ```
 
 Checks that that elem conforms to the tests.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L301-L305">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L303-L307">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn">`test-fn`</a><a name="dictim.tests/test-fn"></a>
 ``` clojure
@@ -647,7 +640,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated with the first true test. Either `:else` or `"else"`
    can be used in the second last position to create a catch all clause in the
    function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L333-L342">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L335-L344">Source</a></sub></p>
 
 ## <a name="dictim.tests/test-fn-merge">`test-fn-merge`</a><a name="dictim.tests/test-fn-merge"></a>
 ``` clojure
@@ -660,7 +653,7 @@ When passed a sequence of <test> <value> pairs, returns a 1-arity function
    returns the value associated by merging the values of all true test.
    Either `:else` or `"else"` can be used in the second last position to
    create a catch all clause in the function returned.
-<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L345-L354">Source</a></sub></p>
+<p><sub><a href="https://github.com/judepayne/dictim/blob/main/src/dictim/tests.cljc#L347-L356">Source</a></sub></p>
 
 ## <a name="dictim.tests/valid-test?">`valid-test?`</a><a name="dictim.tests/valid-test?"></a>
 ``` clojure

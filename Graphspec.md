@@ -41,7 +41,17 @@ Both dictim and graphspecs are designed for programmatic data production, but **
 
 - [Graphspec Fundamentals](#graphspec-fundamentals)
 - [Required Fields](#required-fields)
+- [Key Indifference](#key-indifference)
 - [Optional Features](#optional-features)
+  - [Node Templates](#node-templates)
+  - [Edge Templates](#edge-templates)
+  - [Node to Container Mapping](#node-to-container-mapping)
+  - [Container Hierarchy](#container-hierarchy)
+  - [Container Templates](#container-templates)
+  - [Container Attributes](#container-attributes)
+  - [String Interpolation](#string-interpolation)
+  - [Global Directives](#global-directives)
+  - [Default Template](#default-template)
 - [Templates in Graphspecs](#templates-in-graphspecs)
 - [Container Hierarchies](#container-hierarchies)
 - [CLI Usage](#cli-usage)
@@ -149,6 +159,20 @@ Array of connection objects. Each must have `src` and `dest` fields matching nod
 }
 ````
 
+## Key Indifference
+
+Graphspecs work with either string or keyword keys throughout — both are valid and can be used interchangeably. The only requirement is internal consistency: if your nodes use keyword keys, your templates and mappings should too.
+
+````json
+// String keys (JSON-style)
+{"node->key": "id", "nodes": [{"id": "a"}]}
+````
+
+````clojure
+;; Keyword keys (EDN/Clojure-style)
+{:node->key :id, :nodes [{:id "a"}]}
+````
+
 ## Optional Features
 
 ### Node Templates
@@ -181,7 +205,7 @@ Style connections based on edge properties:
 
 ### Container Templates
 
-Style containers based on their data:
+Style containers based on their data. Requires both `container->data` and `container-template` to be present:
 
 ````json
 {
@@ -195,6 +219,55 @@ Style containers based on their data:
   ]
 }
 ````
+
+### Container Attributes
+
+A simpler alternative to `container->data` + `container-template` when you just want to assign fixed attributes to named containers directly, without data-driven logic:
+
+````json
+{
+  "container->attrs": {
+    "frontend": {"style.fill": "lightblue"},
+    "backend": {"style.fill": "lightgreen"},
+    "infrastructure": {"style.fill": "lightyellow"}
+  }
+}
+````
+
+> **Note:** `container->attrs` and `container-template`/`container->data` are mutually exclusive. If both are present, `container->attrs` wins and the template/data pair is ignored.
+
+### Node to Container Mapping
+
+`node->container` specifies which field on each node determines which container (cluster) the node belongs to. The field's value becomes the container name:
+
+````json
+{
+  "node->container": "department",
+  "nodes": [
+    {"id": "app1", "department": "Engineering"},
+    {"id": "db1",  "department": "Infrastructure"}
+  ]
+}
+````
+
+Nodes whose container field is absent or `null` are placed at the top level, outside any container.
+
+### Container Hierarchy
+
+`container->parent` is a map from container name to its parent container name, used to build nested container hierarchies:
+
+````json
+{
+  "node->container": "team",
+  "container->parent": {
+    "frontend-team": "Engineering",
+    "backend-team": "Engineering",
+    "devops-team": "Infrastructure"
+  }
+}
+````
+
+This produces `Engineering` and `Infrastructure` as top-level containers, each containing their respective teams. Containers not listed in `container->parent` become top-level containers automatically.
 
 ### String Interpolation
 
@@ -400,6 +473,8 @@ Provide rich data for container templates:
 ````
 
 ## CLI Usage
+
+> **Reminder:** Always use stdin redirection (`<`) to pass file contents to `dict`. Passing a filename directly without `<` will not read the file. Watch mode flags (`-giw`, `-gw`) are the exception — they take a filename directly as the file to watch.
 
 ### Basic Graphspec Processing
 
